@@ -1,0 +1,4142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F3F0E7">
+  <meta name="description" content="四周健康打卡活动报名页：每天一个小动作，连续四周。">
+  <title>四周健康打卡报名</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D463A'/%3E%3Cpath d='M17 43c0-16 12-26 31-26 0 19-9 31-26 31-3 0-5-2-5-5Z' fill='%23F4C95D'/%3E%3Cpath d='M18 46c8-10 16-16 27-21' fill='none' stroke='%230D463A' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F3F0E7;
+      --bg-deep: #E9E5DA;
+      --paper: #FFFEFB;
+      --paper-warm: #FFF9ED;
+      --ink: #19342D;
+      --text: #364B44;
+      --muted: #5C6B65;
+      --line: #E2DED2;
+      --line-soft: #ECE9DF;
+      --field-border: #7F918A;
+      --green-950: #0B332A;
+      --green-900: #10473A;
+      --green-800: #14594A;
+      --green-700: #0F6B5B;
+      --green-100: #E4F2EC;
+      --green-50: #F1F8F4;
+      --sun: #F4C95D;
+      --sun-soft: #FFF3D6;
+      --danger: #A9332A;
+      --danger-bg: #FBECE9;
+      --focus: #0B6B5C;
+      --radius-lg: 26px;
+      --shadow-card: 0 16px 40px rgba(23, 48, 41, 0.075), 0 2px 6px rgba(23, 48, 41, 0.035);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html.modal-open,
+    html.modal-open body {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(760px 520px at 8% -8%, rgba(211, 229, 217, 0.92), transparent 62%),
+        radial-gradient(640px 500px at 96% 4%, rgba(244, 201, 93, 0.20), transparent 60%),
+        linear-gradient(180deg, #ECE8DD 0%, #E6E2D7 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    dl,
+    dd,
+    dt,
+    fieldset,
+    legend {
+      margin: 0;
+    }
+
+    fieldset {
+      min-width: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      background: var(--sun);
+      color: #14362D;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+
+    /* App shell */
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 14px 16px 112px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: calc(112px + env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      background:
+        radial-gradient(360px 260px at 100% 0%, rgba(244, 201, 93, 0.15), transparent 70%),
+        linear-gradient(180deg, #F7F4EC 0%, #F3F0E7 100%);
+      box-shadow: 0 0 0 1px rgba(22, 51, 42, 0.04), 0 30px 80px rgba(22, 51, 42, 0.10);
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 22px 22px;
+      border-radius: 30px;
+      color: #F7FBF8;
+      background: linear-gradient(138deg, #0B332A 0%, #124B3E 58%, #1B6050 100%);
+      box-shadow: 0 22px 44px rgba(11, 46, 38, 0.22);
+    }
+
+    .hero > *:not(.hero-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-sun {
+      position: absolute;
+      right: -56px;
+      top: -76px;
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFE9AE 0%, #F4C95D 43%, rgba(244, 201, 93, 0.26) 67%, transparent 71%);
+    }
+
+    .hero-leaf {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(145deg, rgba(187, 222, 196, 0.24), rgba(187, 222, 196, 0.035));
+    }
+
+    .hero-leaf-a {
+      right: -36px;
+      bottom: -82px;
+      width: 138px;
+      height: 164px;
+      transform: rotate(20deg);
+    }
+
+    .hero-leaf-b {
+      right: 74px;
+      bottom: -56px;
+      width: 78px;
+      height: 96px;
+      transform: rotate(38deg);
+      opacity: 0.72;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      max-width: calc(100% - 100px);
+      min-height: 30px;
+      padding: 5px 11px 5px 9px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #EEF8F2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-brand .icon {
+      width: 15px;
+      height: 15px;
+      color: #F7D77D;
+      stroke-width: 2;
+    }
+
+    .hero-batch {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F8D676 0%, #F4C95D 100%);
+      color: #173A31;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 6px 14px rgba(7, 30, 24, 0.16);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero h1 {
+      color: #FBFDF9;
+      font-size: clamp(29px, 8.1vw, 35px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .hero-signup h1 {
+      max-width: 10em;
+      margin: 30px 0 8px;
+    }
+
+    .hero-sub {
+      max-width: 20em;
+      color: #D4E8DC;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      background: rgba(6, 28, 22, 0.26);
+      color: #E8F3ED;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta .icon {
+      width: 14px;
+      height: 14px;
+      color: #F6D783;
+    }
+
+    .hero-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      margin-top: 20px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F8D676 0%, #F4C95D 100%);
+      color: #143A31;
+      box-shadow: 0 10px 24px rgba(6, 28, 22, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    .hero-mark .icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2.4;
+    }
+
+    .success-hero h1,
+    .admin-hero h1,
+    .denied-hero h1 {
+      margin: 11px 0 6px;
+    }
+
+    .success-hero .hero-sub {
+      max-width: 22em;
+    }
+
+    .hero-eyebrow {
+      margin-top: 22px;
+      color: #F4C95D;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow + h1 {
+      margin-top: 4px;
+    }
+
+    .admin-hero h1,
+    .denied-hero h1 {
+      font-size: clamp(26px, 7.2vw, 32px);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      background: #FFFDF7;
+      color: #173A31;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(6, 28, 22, 0.18);
+    }
+
+    .denied-hero .btn {
+      margin-top: 22px;
+    }
+
+    /* Generic cards */
+    .card {
+      margin-top: 14px;
+      padding: clamp(18px, 5.4vw, 22px);
+      border: 1px solid rgba(24, 55, 46, 0.06);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      margin-bottom: 3px;
+      color: var(--green-700);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .mini-tag,
+    .week-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      min-height: 26px;
+      padding: 3px 9px;
+      border: 1px solid #D8E9DF;
+      border-radius: 999px;
+      background: var(--green-50);
+      color: var(--green-800);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .week-pill {
+      min-height: 28px;
+      padding: 4px 10px;
+      border-color: #EED7A2;
+      background: var(--sun-soft);
+      color: #68470D;
+      font-weight: 800;
+    }
+
+    .hint {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .source-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1px solid #DCE7DF;
+      border-radius: 16px;
+      background: rgba(255, 254, 251, 0.88);
+      color: #29483F;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      box-shadow: 0 8px 20px rgba(20, 48, 40, 0.04);
+    }
+
+    .source-note .icon {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      color: var(--green-700);
+    }
+
+    .source-note p {
+      overflow-wrap: anywhere;
+    }
+
+    /* Existing registration banner */
+    .existing-banner,
+    .reregister-banner {
+      margin-bottom: 12px;
+      padding: 14px;
+      border: 1px solid #E8D3A3;
+      border-radius: 22px;
+      background: #FFF7E5;
+      box-shadow: 0 12px 28px rgba(91, 68, 22, 0.08);
+    }
+
+    .existing-banner {
+      display: grid;
+      gap: 12px;
+    }
+
+    .notice-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .notice-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F8D676 0%, #F4C95D 100%);
+      color: #173A31;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .notice-icon .icon {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.3;
+    }
+
+    .notice-title {
+      margin: 1px 0 3px;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-title strong {
+      color: #5C3F0A;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice-sub {
+      color: #695630;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .notice-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .notice-actions .btn {
+      min-height: 44px;
+    }
+
+    .reregister-banner {
+      display: grid;
+      gap: 10px;
+      border-color: #C4DDD2;
+      background: #F0F8F4;
+      box-shadow: none;
+    }
+
+    .reregister-banner p {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #2F4C42;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .reregister-banner p .icon {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex: none;
+      color: var(--green-700);
+    }
+
+    .reregister-banner .btn {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    /* Sign-up hero ticket */
+    .id-ticket {
+      margin-top: 18px;
+      padding: 15px 15px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.10);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .ticket-label {
+      display: block;
+      color: #CFE6DA;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+
+    .ticket-id {
+      display: block;
+      margin-top: 2px;
+      color: #FFFDF5;
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 6.4vw, 27px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .ticket-hint {
+      display: block;
+      margin-top: 4px;
+      color: #BDD8CB;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .ticket-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #F8D676 0%, #F4C95D 100%);
+      color: #1B3A31;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(4, 24, 19, 0.18);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .ticket-copy .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ticket-copy:active {
+      transform: translateY(1px);
+    }
+
+    /* Activity card */
+    .info-list {
+      display: grid;
+      margin-top: 13px;
+      list-style: none;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .info-item:first-child {
+      padding-top: 3px;
+      border-top: 0;
+    }
+
+    .info-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--green-50);
+      color: var(--green-800);
+    }
+
+    .info-icon .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .info-body {
+      min-width: 0;
+    }
+
+    .info-body h3 {
+      margin-bottom: 2px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .info-body p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    /* Form */
+    .signup-form {
+      margin-top: 18px;
+    }
+
+    .field {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      margin: 0;
+    }
+
+    .field + .field {
+      margin-top: 22px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 0;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .req {
+      color: #B54829;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .optional-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      margin-left: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F0F1EC;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .legend-aside {
+      display: inline-flex;
+      align-items: center;
+      min-height: 21px;
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-50);
+      color: var(--green-700);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .field-input {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--field-border);
+      border-radius: 14px;
+      background: #FFFEFC;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .field-input::placeholder {
+      color: #69766F;
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    .field-input:focus {
+      border-color: var(--green-700);
+      background: #FFFFFF;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(15, 107, 91, 0.15);
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .field-select {
+      padding-right: 42px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .select-arrow {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    .field-meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .char-count {
+      flex: none;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .char-count.is-over {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .has-error .field-input {
+      border-color: var(--danger);
+      background: #FFFBFB;
+    }
+
+    .has-error .field-input:focus {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(169, 51, 42, 0.13);
+    }
+
+    .field-error {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 8px;
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .field-error::before {
+      content: "!";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .form-error {
+      margin-top: 18px;
+      padding: 11px 13px;
+      border: 1px solid #EFC9C3;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      color: #86251E;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* Goals */
+    .goal-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .goal-option,
+    .segment,
+    .consent-option {
+      position: relative;
+      display: block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .goal-option input,
+    .segment input,
+    .consent-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
+    }
+
+    .goal-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--field-border);
+      border-radius: 14px;
+      background: #FFFEFC;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .goal-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #7A8C84;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .goal-box .icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      transform: scale(0.6);
+      stroke-width: 2.6;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .goal-text {
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .goal-option input:checked + .goal-content {
+      border-color: var(--green-700);
+      background: var(--green-50);
+      box-shadow: inset 0 0 0 1px rgba(15, 107, 91, 0.10);
+    }
+
+    .goal-option input:checked + .goal-content .goal-box,
+    .consent-option input:checked + .consent-content .goal-box {
+      border-color: var(--green-700);
+      background: var(--green-700);
+    }
+
+    .goal-option input:checked + .goal-content .goal-box .icon,
+    .consent-option input:checked + .consent-content .goal-box .icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .goal-option input:focus-visible + .goal-content,
+    .segment input:focus-visible + .segment-body,
+    .consent-option input:focus-visible + .consent-content {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .goal-footer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 24px;
+      margin-top: 9px;
+    }
+
+    .goal-footer .field-error {
+      flex: 1;
+      margin-top: 2px;
+    }
+
+    .goal-count {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      min-height: 24px;
+      margin-left: auto;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #EFF2ED;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-count.is-full {
+      background: #E3F2EB;
+      color: var(--green-800);
+    }
+
+    /* Reminder radio group */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .segment-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 48px;
+      padding: 8px 4px;
+      border: 1.5px solid var(--field-border);
+      border-radius: 13px;
+      background: #FFFEFC;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .segment input:checked + .segment-body {
+      border-color: var(--green-900);
+      background: var(--green-900);
+      color: #F8FCF9;
+      box-shadow: 0 8px 16px rgba(15, 70, 58, 0.18);
+    }
+
+    /* Consent and admin checkbox rows */
+    .consent-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border: 1.5px solid var(--field-border);
+      border-radius: 16px;
+      background: #F2F8F5;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .consent-content .goal-box {
+      margin-top: 2px;
+    }
+
+    .consent-text {
+      display: block;
+      min-width: 0;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .consent-text strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .consent-text small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .consent-option input:checked + .consent-content {
+      border-color: var(--green-700);
+      background: #E8F4EE;
+    }
+
+    .consent-note {
+      padding-left: 2px;
+    }
+
+    .consent-option input:focus-visible + .consent-content {
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 16px;
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(1px) scale(0.995);
+    }
+
+    .btn-block {
+      display: flex;
+      width: 100%;
+    }
+
+    .btn-lg {
+      min-height: 56px;
+      border-radius: 18px;
+      font-size: 16px;
+    }
+
+    .btn-sm {
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      color: #FBFEFC;
+      background: linear-gradient(135deg, #124E40 0%, #0F6B5B 100%);
+      box-shadow: 0 12px 24px rgba(13, 77, 63, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary {
+      border-color: var(--field-border);
+      background: #FFFEFC;
+      color: var(--green-900);
+      box-shadow: 0 4px 10px rgba(20, 48, 40, 0.04);
+    }
+
+    .btn-outline {
+      border-color: var(--field-border);
+      background: transparent;
+      color: var(--green-900);
+    }
+
+    .btn-light {
+      color: #173A31;
+      background: linear-gradient(180deg, #F8D676 0%, #F4C95D 100%);
+      box-shadow: 0 12px 24px rgba(6, 28, 22, 0.22);
+    }
+
+    .btn-danger {
+      color: #FFFFFF;
+      background: #A9332A;
+      box-shadow: 0 12px 24px rgba(120, 30, 22, 0.20);
+    }
+
+    .btn-danger-outline {
+      border-color: #DDB8B3;
+      background: #FFFDFC;
+      color: #8F2A22;
+    }
+
+    .btn:disabled {
+      border-color: #DDE2DE;
+      background: #EDEFEB;
+      color: #7C8782;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .submit-btn {
+      margin-top: 22px;
+    }
+
+    .text-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--green-800);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .text-btn .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Success page */
+    .entry-cta {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .entry-hint {
+      padding: 11px 12px;
+      border: 1px solid #EED8AB;
+      border-radius: 12px;
+      background: #FFF5DF;
+      color: #6B4A11;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .entry-tools {
+      display: grid;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .entry-tools .btn {
+      min-height: 48px;
+    }
+
+    .entry-tools .hint {
+      margin-top: 1px;
+    }
+
+    .week-progress {
+      display: grid;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .week-seg {
+      height: 7px;
+      border-radius: 999px;
+      background: #EBEEE8;
+    }
+
+    .week-seg.is-current {
+      background: linear-gradient(90deg, #E6B746 0%, #F4C95D 100%);
+    }
+
+    .timeline {
+      display: grid;
+      margin-top: 18px;
+      list-style: none;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      padding-bottom: 18px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 30px;
+      bottom: 0;
+      left: 14px;
+      width: 1.5px;
+      background: #DDE6E0;
+    }
+
+    .timeline-marker {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #DBE3DE;
+      border-radius: 50%;
+      background: #F0F4F0;
+      color: #4E645C;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-item.is-current .timeline-marker {
+      border-color: var(--green-900);
+      background: var(--green-900);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(244, 201, 93, 0.28);
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 30px;
+    }
+
+    .timeline-head h3 {
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .timeline-item:not(.is-current) .timeline-head h3 {
+      color: #3B5149;
+      font-weight: 700;
+    }
+
+    .current-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF1D2;
+      color: #6B4909;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-body p {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .timeline-item.is-current .timeline-body p {
+      color: #314B42;
+      font-weight: 600;
+    }
+
+    .detail-list {
+      margin-top: 12px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .detail-row:first-child {
+      padding-top: 4px;
+      border-top: 0;
+    }
+
+    .detail-row dt {
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .detail-row dd {
+      min-width: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .goal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .goal-tags li {
+      padding: 4px 9px;
+      border: 1px solid #D5E6DC;
+      border-radius: 8px;
+      background: var(--green-50);
+      color: var(--green-900);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .privacy-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .privacy-line .icon {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      color: var(--green-700);
+    }
+
+    .join-steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      list-style: none;
+    }
+
+    .join-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border: 1px solid #D4E5DB;
+      border-radius: 50%;
+      background: var(--green-50);
+      color: var(--green-900);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .join-steps p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 16px;
+      padding: 13px;
+      border: 1px solid #D4E5DC;
+      border-radius: 16px;
+      background: var(--green-50);
+    }
+
+    .contact-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #DCE8E1;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--green-800);
+    }
+
+    .contact-icon .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-info {
+      min-width: 0;
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+    }
+
+    .contact-info strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-info p {
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .center-link {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    /* Admin */
+    .notice-card {
+      display: grid;
+      gap: 10px;
+      padding: 16px 18px;
+    }
+
+    .notice-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .notice-line .icon {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      color: var(--green-700);
+    }
+
+    .notice-line p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .notice-warn {
+      padding-top: 10px;
+      border-top: 1px dashed #E6D7B6;
+    }
+
+    .notice-warn .icon {
+      color: #9C6B10;
+    }
+
+    .notice-warn p {
+      color: #684A12;
+      font-weight: 600;
+    }
+
+    .admin-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(24, 55, 46, 0.06);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-total {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, #FFFEFB 0%, #F1F8F4 100%);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .stat-foot {
+      margin-top: 4px;
+      color: #6B7972;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .stat-total-num {
+      display: flex;
+      align-items: baseline;
+      flex: none;
+      gap: 4px;
+      color: var(--green-900);
+    }
+
+    .stat-total-num strong {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-total-num span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 14px 16px 15px;
+    }
+
+    .stat-mini strong {
+      color: var(--green-900);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dist-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+      list-style: none;
+    }
+
+    .dist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .dist-label {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .dist-count {
+      flex: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dist-count strong {
+      margin-right: 2px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .dist-bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #EEF1EC;
+    }
+
+    .dist-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2B8B75 0%, #0F5F50 100%);
+      transition: width 0.5s ease;
+    }
+
+    .dist-card[data-tone="amber"] .dist-bar > span {
+      background: linear-gradient(90deg, #EBC259 0%, #D69B2C 100%);
+    }
+
+    .dist-card[data-tone="clay"] .dist-bar > span {
+      background: linear-gradient(90deg, #DCA586 0%, #B76C48 100%);
+    }
+
+    .empty-state {
+      margin-top: 16px;
+      padding: 16px 12px;
+      border: 1px dashed #D8E1DB;
+      border-radius: 14px;
+      background: #FAFBF8;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .data-card .consent-content {
+      background: #FFFEFB;
+      border-color: var(--field-border);
+    }
+
+    .data-card .consent-option input:checked + .consent-content {
+      background: var(--green-50);
+      border-color: var(--green-700);
+    }
+
+    .data-actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .data-actions .btn {
+      min-height: 50px;
+    }
+
+    .data-card .hint {
+      margin-top: 12px;
+    }
+
+    /* Footer, modal, toast */
+    .legal-footer {
+      position: fixed;
+      z-index: 60;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 9px 16px;
+      padding-bottom: calc(9px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(20, 52, 42, 0.09);
+      background: rgba(248, 245, 237, 0.94);
+      box-shadow: 0 -8px 24px rgba(20, 48, 38, 0.05);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .legal-footer p {
+      max-width: 448px;
+      margin: 0 auto;
+      color: #4F5F58;
+      font-size: 11.5px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .legal-footer p span {
+      white-space: nowrap;
+    }
+
+    .confirm-dialog {
+      width: min(calc(100vw - 40px), 380px);
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      border-radius: 24px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 90px rgba(4, 23, 18, 0.40);
+    }
+
+    .confirm-dialog::backdrop {
+      background: rgba(6, 24, 19, 0.60);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-inner {
+      padding: 24px 22px 20px;
+    }
+
+    .modal-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: var(--sun-soft);
+      color: #75520D;
+    }
+
+    .modal-icon.is-danger {
+      background: #FBEAE7;
+      color: #8E2A22;
+    }
+
+    .modal-icon .icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    .confirm-dialog h2 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .confirm-dialog p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-actions .btn {
+      min-height: 48px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 80;
+      left: 50%;
+      bottom: 92px;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      width: max-content;
+      max-width: calc(100vw - 36px);
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: #123C31;
+      color: #FBFDF9;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      text-align: center;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      box-shadow: 0 14px 36px rgba(5, 25, 20, 0.30);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .noscript {
+      max-width: 448px;
+      margin: 24px auto 0;
+      padding: 18px;
+      border: 1px solid #E8D3A3;
+      border-radius: 20px;
+      background: #FFF7E5;
+      color: #5D4515;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* Focus styles */
+    .btn:focus-visible,
+    .text-btn:focus-visible,
+    .ticket-copy:focus-visible,
+    .hero-link:focus-visible,
+    .hero a:focus-visible,
+    .hero button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .hero .btn:focus-visible,
+    .hero .ticket-copy:focus-visible,
+    .hero a:focus-visible,
+    .hero button:focus-visible,
+    .hero-link:focus-visible {
+      outline-color: #FFE08A;
+    }
+
+    .hero .ticket-copy:focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    @media (hover: hover) {
+      .field-input:hover {
+        border-color: #62756D;
+      }
+
+      .goal-option:hover .goal-content,
+      .segment:hover .segment-body {
+        border-color: #62756D;
+      }
+
+      .goal-option input:checked + .goal-content:hover {
+        border-color: var(--green-800);
+      }
+
+      .btn-primary:not(:disabled):hover {
+        box-shadow: 0 14px 28px rgba(13, 77, 63, 0.28);
+      }
+
+      .btn-secondary:not(:disabled):hover {
+        border-color: #62756D;
+        background: #FBFBF7;
+      }
+
+      .btn-outline:not(:disabled):hover {
+        border-color: #62756D;
+        background: var(--green-50);
+      }
+
+      .btn-light:not(:disabled):hover {
+        background: linear-gradient(180deg, #FADB86 0%, #F6CE67 100%);
+      }
+
+      .text-btn:hover {
+        background: var(--green-50);
+      }
+
+      .hero-link:hover {
+        background: #FFFFFF;
+      }
+
+      .ticket-copy:hover {
+        background: linear-gradient(180deg, #FADB86 0%, #F6CE67 100%);
+      }
+    }
+
+    @media (max-width: 350px) {
+      .hero {
+        padding: 19px 18px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+
+      .segmented {
+        gap: 6px;
+      }
+
+      .segment-body {
+        padding-right: 3px;
+        padding-left: 3px;
+        font-size: 12px;
+      }
+
+      .detail-row {
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .notice-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .field-input:focus,
+      .btn:focus-visible,
+      .text-btn:focus-visible,
+      .ticket-copy:focus-visible,
+      .hero-link:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript">本页面需要开启 JavaScript 才能完成报名，请更换浏览器或联系活动组织者。</div>
+  </noscript>
+
+  <main class="app" id="app"></main>
+
+  <footer class="legal-footer" role="contentinfo">
+    <p id="legal-text"><span>本活动为健康教育，不替代医疗建议。</span><span>报名信息仅用于本次活动管理。</span></p>
+  </footer>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-inner">
+      <div class="modal-icon" id="confirm-icon" aria-hidden="true"></div>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">取消</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Inline icon sprite: no network requests and no external image files. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 4C11 4 5 8.5 5 15.5c0 1.7 1.4 3 3 3C15 18.5 20 12.5 20 4Z"/>
+        <path d="M4.5 20c3.5-5.5 8.5-9.5 14.5-12"/>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+        <path d="M8 3.5v3M16 3.5v3M3.5 10h17"/>
+        <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.3h.01M12 17.3h.01"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 7.5V12l3 2"/>
+      </symbol>
+      <symbol id="i-check-square" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="4"/>
+        <path d="M8.3 12.2l2.5 2.5 4.9-5.4"/>
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <rect x="3.5" y="8" width="17" height="4" rx="1.3"/>
+        <path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7M12 8v12.5"/>
+        <path d="M12 8S10.8 3.5 8 3.5a2.3 2.3 0 0 0 0 4.5h4Zm0 0s1.2-4.5 4-4.5a2.3 2.3 0 0 1 0 4.5h-4Z"/>
+      </symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/>
+        <path d="M14 8l4 4-4 4M18 12H9"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3.5l7 2.8v5.2c0 4.3-2.8 7.5-7 9-4.2-1.5-7-4.7-7-9V6.3l7-2.8Z"/>
+        <path d="M8.8 12.2l2.2 2.2 4.2-4.6"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/>
+        <path d="M3.5 19.5c.4-3.2 2.5-5 5.5-5s5.1 1.8 5.5 5"/>
+        <circle cx="17" cy="9" r="2.2"/>
+        <path d="M16.2 14.6c2.4.2 4 1.8 4.3 4.4"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10.5" width="14" height="10" rx="3"/>
+        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.2 4.2L19 7"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="11" height="11.5" rx="2.5"/>
+        <path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4.5 7h15M9.5 7V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3V7"/>
+        <path d="M6.5 7l.8 11.6c.1 1 .9 1.9 2 1.9h5.4c1.1 0 1.9-.9 2-1.9L17.5 7"/>
+        <path d="M10 11v5.5M14 11v5.5"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 11v5M12 7.8h.01"/>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="M6 9.5l6 6 6-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ============================================================
+       * 1. 配置区：修改活动信息、入口、班组与目标，通常只需要改这里
+       * ============================================================ */
+      const CONFIG = {
+        activityName: "四周健康打卡",
+        batch: "2026Q1",
+        startDate: "2026-01-05",
+        endDate: "2026-02-01",
+        checkinUrl: "",
+        gameUrl: "",
+        contactName: "活动组织者",
+        contactInfo: "企业微信群/内线电话",
+        adminKey: "change-me",
+        teams: ["综合部", "生产一班", "生产二班", "外勤组", "其他"],
+        goals: [
+          "50分钟起身法",
+          "午间10分钟快走",
+          "工间拉伸",
+          "少喝甜饮料",
+          "早睡20分钟",
+          "班组工间操"
+        ]
+      };
+
+      /* ============================================================
+       * 2. 文案常量：页面活动说明、提示、按钮文字等集中在这里
+       *    {xxx} 形式的花括号占位符会在渲染时替换，请保留。
+       * ============================================================ */
+      const COPY = {
+        dailyMinutes: "3—5",
+        legal: "本活动为健康教育，不替代医疗建议。报名信息仅用于本次活动管理。",
+        hero: {
+          daily: "每天约 {minutes} 分钟"
+        },
+        source: {
+          labels: {
+            game: "游戏《今天，能不能站起来》",
+            poster: "活动海报",
+            group: "班组群",
+            team: "班组 / 团队",
+            qr: "活动二维码"
+          },
+          endingLabels: {
+            risk: "风险累积型",
+            awakening: "意识觉醒型",
+            micro: "微行动型",
+            team: "班组带动型"
+          },
+          gameHint: "你从《今天，能不能站起来》来到报名页",
+          gameHintEnding: "你从《今天，能不能站起来》来到报名页，带着「{ending}」结局继续出发。",
+          sourceFormat: "来源：{label}",
+          endingFormat: "结局：{ending}",
+          endingOnlyFormat: "来源：结局 {ending}",
+          direct: "直接访问"
+        },
+        signup: {
+          title: "四周健康打卡报名",
+          subtitle: "每天一个小动作，连续四周",
+          requiredSr: "（必填）",
+          existingTitle: "你已报名，编号",
+          existingSub: "可以查看报名信息，也可以重新填写并替换已有记录。",
+          viewExisting: "查看我的报名",
+          reregister: "重新报名",
+          reregisterNote: "正在重新报名：提交成功后会替换原报名编号；刷新页面可取消。",
+          cancelReregister: "取消重新报名",
+          reregisterDialog: {
+            title: "重新报名",
+            message: "你已报名（编号 {id}）。重新报名并提交成功后，会替换这台设备上原有的报名记录，并生成新的报名编号。",
+            confirm: "继续重新报名",
+            cancel: "暂不"
+          }
+        },
+        activity: {
+          eyebrow: "ABOUT",
+          title: "活动说明",
+          metaTag: "共 {days} 天",
+          items: [
+            { icon: "calendar", label: "活动周期", text: "{weeks}周，{range}（含首尾共 {days} 天）" },
+            { icon: "check-square", label: "打卡方式", text: "每天完成 1 次自选微行动，并进入打卡入口记录。" },
+            { icon: "clock", label: "每日耗时", text: "每天约 {minutes} 分钟，利用工作间隙就能完成。" },
+            { icon: "gift", label: "奖励说明", text: "完成四周阶段目标，可获得电子纪念徽章；具体以组织者通知为准。" },
+            { icon: "exit", label: "退出机制", text: "可随时联系活动组织者退出；退出后不再接收活动提醒。" }
+          ]
+        },
+        form: {
+          eyebrow: "SIGN-UP",
+          title: "填写报名信息",
+          requiredNote: "带 * 为必填",
+          lead: "大约 1 分钟完成。信息仅用于本次活动管理与提醒，不做公开排名。",
+          name: {
+            min: 2,
+            max: 20,
+            label: "姓名或昵称",
+            placeholder: "例如：小鱼",
+            hint: "2—20 个字，将显示在你的报名信息中。",
+            errors: {
+              required: "请填写姓名或昵称。",
+              short: "姓名或昵称至少需要 {min} 个字。",
+              long: "姓名或昵称最多 {max} 个字，请精简一下。"
+            }
+          },
+          team: {
+            label: "部门 / 班组",
+            placeholder: "请选择你的部门或班组",
+            errors: {
+              required: "请选择部门或班组。",
+              invalid: "请选择一个有效的部门或班组。"
+            }
+          },
+          contact: {
+            max: 40,
+            label: "联系方式",
+            optional: "选填",
+            placeholder: "手机号或企业微信号",
+            hint: "仅用于活动提醒，不会公开展示。",
+            errors: {
+              long: "联系方式最多 {max} 个字。",
+              phone: "手机号看起来不太完整，请填写 11 位手机号；也可以改填企业微信号。"
+            }
+          },
+          goals: {
+            min: 1,
+            max: 2,
+            label: "四周微行动目标",
+            pick: "选 1—2 项",
+            hint: "选择你最想坚持的微行动，开始后可按提示调整。",
+            count: "已选 {n}/{max}",
+            errors: {
+              none: "请至少选择 {min} 项微行动目标。",
+              tooMany: "最多选 {max} 项，先取消一项再选吧。",
+              tooManySubmit: "最多只能选择 {max} 项，请先取消多余的选项。"
+            }
+          },
+          reminder: {
+            label: "打卡提醒方式",
+            hint: "选择你希望收到打卡提醒的方式。",
+            options: ["班组群提醒", "企业微信提醒", "自我提醒"],
+            defaultOption: "班组群提醒",
+            errors: {
+              required: "请选择一种打卡提醒方式。"
+            }
+          },
+          consent: {
+            text: "我了解这是健康教育活动，不替代医疗建议；我的信息仅用于本次活动管理。",
+            note: "我们只收集姓名或昵称、部门或班组、选填联系方式、微行动目标与提醒方式，不收集身份证号、健康诊断、体检结果或病史。",
+            errors: {
+              required: "请勾选知情同意后再提交。"
+            }
+          },
+          submit: "我要报名",
+          errors: {
+            storage: "报名暂时没有保存成功：浏览器不允许本地存储。请关闭无痕模式或更换浏览器后再试。",
+            idExhausted: "当前批次的报名编号已用完，请联系活动组织者处理。"
+          },
+          replaceDialog: {
+            title: "替换已有报名？",
+            message: "你已报名（编号 {id}）。继续提交会替换这台设备上的原报名记录，报名编号会重新生成。",
+            confirm: "替换并提交",
+            cancel: "先不提交"
+          }
+        },
+        success: {
+          title: "报名成功",
+          subtitle: "{name}，你的四周微行动已就位。",
+          ticketLabel: "报名编号",
+          ticketHint: "用于打卡和咨询，请妥善保存。",
+          copyId: "复制报名编号",
+          entry: {
+            eyebrow: "CHECK IN",
+            title: "打卡入口",
+            lead: "从第 1 周开始：每天完成 1 次微行动，在打卡入口记录。",
+            button: "进入打卡入口",
+            unavailable: "打卡入口暂未开放。请联系活动组织者获取打卡入口。",
+            copyLink: "复制打卡入口链接",
+            urlHint: "如果页面没有打开，可复制链接到浏览器，或联系活动组织者。",
+            disabledCopyHint: "配置打卡入口后，就可以复制链接了。",
+            backGame: "返回游戏"
+          },
+          timeline: {
+            eyebrow: "YOUR FOUR WEEKS",
+            title: "四周打卡时间线",
+            progress: "第{current}周/共{total}周",
+            progressAria: "当前进度：第{current}周，共{total}周",
+            currentTag: "本周",
+            items: [
+              { week: "第1周", stage: "适应期", text: "每天完成1次微行动" },
+              { week: "第2周", stage: "坚持期", text: "连续5天打卡" },
+              { week: "第3周", stage: "挑战期", text: "增加1次同伴提醒" },
+              { week: "第4周", stage: "巩固期", text: "复盘并选择下一周期目标" }
+            ]
+          },
+          details: {
+            eyebrow: "MY REGISTRATION",
+            title: "报名信息",
+            labels: {
+              name: "姓名 / 昵称",
+              team: "部门 / 班组",
+              goals: "微行动目标",
+              reminder: "提醒方式",
+              batch: "活动批次",
+              source: "来源"
+            },
+            contactSaved: "已保存你的联系方式，仅用于活动提醒，不会公开展示。"
+          },
+          join: {
+            eyebrow: "HOW TO JOIN",
+            title: "加入方式",
+            steps: [
+              "点击上方“进入打卡入口”，用报名编号参与每日打卡。",
+              "每天完成 1 次你选择的微行动，并留意“{reminder}”。",
+              "按四周时间线逐步完成；遇到问题，联系活动组织者。"
+            ],
+            contactLabel: "活动联系人"
+          },
+          backToSignup: "返回报名页"
+        },
+        admin: {
+          brand: "管理端",
+          back: "返回报名页",
+          eyebrow: "LOCAL DEMO",
+          title: "活动管理面板",
+          subtitle: "{activityName} · 本浏览器本地数据",
+          metaBatch: "批次 {batch}",
+          metaLocal: "仅本机数据",
+          noticeAria: "使用说明",
+          notices: {
+            demo: "这是纯前端演示面板：只读取当前浏览器 localStorage 中的报名记录，不会汇总其他人的报名。",
+            security: "管理密钥写在页面源码里，仅适合轻量演示；正式活动如需真实权限控制，请配合服务端或独立后台。",
+            defaultKey: "当前仍在使用默认管理密钥，公开部署前请修改 CONFIG.adminKey。"
+          },
+          overview: {
+            aria: "报名概况",
+            total: "报名总数",
+            totalFoot: "本地保存的报名记录",
+            teamCount: "覆盖班组",
+            contactCount: "已留联系方式",
+            unit: "人"
+          },
+          dist: {
+            goals: { key: "goals", eyebrow: "GOALS", title: "目标分布", unit: "共 {n} 次选择" },
+            teams: { key: "teams", eyebrow: "TEAMS", title: "班组分布", unit: "共 {n} 人" },
+            sources: { key: "sources", eyebrow: "SOURCES", title: "来源分布", unit: "共 {n} 人" },
+            empty: "暂无报名数据",
+            unmarked: "未标记",
+            unfilled: "未填写"
+          },
+          data: {
+            eyebrow: "DATA",
+            title: "数据导出与管理",
+            maskLabel: "CSV 中脱敏联系方式",
+            maskHint: "默认开启，例如 138****1234；关闭后将导出完整联系方式。",
+            export: "导出CSV",
+            clear: "清空本地演示数据",
+            hint: "只导出或清空本浏览器保存的记录；管理面板不展示联系方式明文。",
+            exportMasked: "CSV 已导出，联系方式已脱敏。",
+            exportFull: "CSV 已导出，包含完整联系方式，请妥善保管。",
+            exportEmpty: "暂无可导出的报名记录。",
+            exportFail: "导出失败，请检查浏览器的下载权限后重试。",
+            clearDialog: {
+              title: "清空本地演示数据？",
+              message: "将删除这台浏览器里的全部报名记录（共 {total} 条），且无法恢复。建议先导出 CSV。",
+              confirm: "确认清空",
+              cancel: "取消"
+            },
+            clearFail: "清空失败，请检查浏览器的本地存储权限。",
+            clearOk: "本地演示数据已清空。"
+          },
+          denied: {
+            title: "管理入口不可用",
+            message: "请确认链接中的管理密钥是否正确，或联系活动组织者。"
+          }
+        },
+        toast: {
+          copyIdOk: "报名编号已复制。",
+          copyIdFail: "复制失败，请长按报名编号手动复制。",
+          copyCheckinOk: "打卡入口链接已复制。",
+          copyCheckinFail: "复制失败，请长按链接手动复制。",
+          checkinMissing: "打卡入口暂未开放，请联系活动组织者获取打卡入口。",
+          noRecord: "没有找到报名记录，请重新填写。"
+        }
+      };
+
+      const STORAGE_KEY = "health_checkin_registrations";
+      const CSV_HEADERS = [
+        "报名编号",
+        "姓名或昵称",
+        "部门 / 班组",
+        "联系方式",
+        "微行动目标",
+        "打卡提醒方式",
+        "来源",
+        "游戏结局",
+        "活动批次",
+        "跳转来源说明",
+        "知情同意",
+        "报名时间"
+      ];
+
+      /* ============================================================
+       * 3. 小工具
+       * ============================================================ */
+      const app = document.getElementById("app");
+      const toastEl = document.getElementById("toast");
+      const dialogEl = document.getElementById("confirm-dialog");
+      const legalEl = document.getElementById("legal-text");
+
+      if (!app) return;
+
+      if (legalEl) {
+        legalEl.textContent = "";
+        const sentences = String(COPY.legal || "").match(/[^。！？]+[。！？]?/g) || [String(COPY.legal || "")];
+        sentences.forEach(function (sentence) {
+          const line = document.createElement("span");
+          line.textContent = sentence;
+          legalEl.appendChild(line);
+        });
+      }
+
+      const state = {
+        view: "signup",
+        params: { source: "", ending: "", team: "", batch: "", from: "" },
+        batch: CONFIG.batch,
+        existingRecord: null,
+        currentRecord: null,
+        replaceApproved: false,
+        records: [],
+        adminAuthorized: false
+      };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+          if (ch === "&") return "&amp;";
+          if (ch === "<") return "&lt;";
+          if (ch === ">") return "&gt;";
+          if (ch === '"') return "&quot;";
+          return "&#39;";
+        });
+      }
+
+      function fill(template, vars) {
+        return String(template == null ? "" : template).replace(/\{(\w+)\}/g, function (match, key) {
+          if (Object.prototype.hasOwnProperty.call(vars, key)) return String(vars[key]);
+          return match;
+        });
+      }
+
+      function icon(name) {
+        return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + escapeHtml(name) + '"></use></svg>';
+      }
+
+      function charCount(value) {
+        return Array.from(String(value == null ? "" : value)).length;
+      }
+
+      function normalizeName(value) {
+        return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+      }
+
+      function normalizeContact(value) {
+        return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+      }
+
+      function requiredMark() {
+        return '<span class="req" aria-hidden="true">*</span><span class="sr-only">' + escapeHtml(COPY.signup.requiredSr) + "</span>";
+      }
+
+      function safeUrl(value) {
+        const raw = String(value == null ? "" : value).trim();
+        if (!raw) return "";
+        if (/^(?:javascript|data|vbscript|blob):/i.test(raw)) return "";
+        try {
+          const resolved = new URL(raw, window.location.href);
+          if (resolved.protocol === "http:" || resolved.protocol === "https:") return resolved.href;
+          if (window.location.protocol === "file:" && resolved.protocol === "file:") return resolved.href;
+          return "";
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function getBaseHref() {
+        try {
+          const url = new URL(window.location.href);
+          url.search = "";
+          url.hash = "";
+          return url.href;
+        } catch (err) {
+          return window.location.pathname;
+        }
+      }
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function scrollBehavior() {
+        return prefersReducedMotion() ? "auto" : "smooth";
+      }
+
+      function focusPageTitle() {
+        const title = document.getElementById("page-title");
+        if (!title) return;
+        try {
+          title.focus({ preventScroll: true });
+        } catch (err) {
+          title.focus();
+        }
+      }
+
+      /* ============================================================
+       * 4. URL 参数、来源展示
+       * ============================================================ */
+      function readUrlParams() {
+        let query;
+        try {
+          query = new URLSearchParams(window.location.search);
+        } catch (err) {
+          query = new URLSearchParams("");
+        }
+
+        function pick(name, maxLength) {
+          let value = query.get(name);
+          if (value == null) return "";
+          value = value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
+          return value.slice(0, maxLength);
+        }
+
+        const params = {
+          source: pick("source", 40),
+          ending: pick("ending", 40),
+          team: pick("team", 40),
+          batch: pick("batch", 20),
+          from: pick("from", 80)
+        };
+
+        if (params.batch && !/^[A-Za-z0-9][A-Za-z0-9_-]{0,19}$/.test(params.batch)) {
+          params.batch = "";
+        }
+
+        return { params: params, query: query };
+      }
+
+      function sourceFriendly(raw) {
+        const key = String(raw == null ? "" : raw);
+        if (!key) return "";
+        return (COPY.source.labels && COPY.source.labels[key]) || key;
+      }
+
+      function sourceDisplay(raw) {
+        const key = String(raw == null ? "" : raw);
+        if (!key) return "";
+        const friendly = sourceFriendly(key);
+        return friendly === key ? key : friendly + "（" + key + "）";
+      }
+
+      function endingFriendly(raw) {
+        const key = String(raw == null ? "" : raw);
+        if (!key) return "";
+        return (COPY.source.endingLabels && COPY.source.endingLabels[key]) || key;
+      }
+
+      function endingDisplay(raw) {
+        const key = String(raw == null ? "" : raw);
+        if (!key) return "";
+        const friendly = endingFriendly(key);
+        return friendly === key ? key : friendly + "（" + key + "）";
+      }
+
+      function buildSignupSourceHint() {
+        const p = state.params;
+        if (!p.source && !p.ending && !p.from) return "";
+
+        if (p.source === "game") {
+          return p.ending
+            ? fill(COPY.source.gameHintEnding, { ending: endingFriendly(p.ending) })
+            : COPY.source.gameHint;
+        }
+
+        if (!p.source && p.ending) {
+          return fill(COPY.source.endingOnlyFormat, { ending: endingDisplay(p.ending) });
+        }
+
+        const parts = [];
+        if (p.source) parts.push(fill(COPY.source.sourceFormat, { label: sourceDisplay(p.source) }));
+        if (p.ending) parts.push(fill(COPY.source.endingFormat, { ending: endingDisplay(p.ending) }));
+        if (!parts.length && p.from) parts.push(fill(COPY.source.sourceFormat, { label: p.from }));
+        return parts.join(" · ");
+      }
+
+      function describeRecordSource(record) {
+        const parts = [];
+        if (record.source) parts.push(sourceDisplay(record.source));
+        if (record.ending) parts.push(fill(COPY.source.endingFormat, { ending: endingDisplay(record.ending) }));
+        if (!parts.length) parts.push(record.from ? String(record.from) : COPY.source.direct);
+        return parts.join(" · ");
+      }
+
+      /* ============================================================
+       * 5. 日期与本地存储
+       * ============================================================ */
+      function parseDateParts(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+        if (!match) return null;
+        const y = Number(match[1]);
+        const m = Number(match[2]);
+        const d = Number(match[3]);
+        const date = new Date(Date.UTC(y, m - 1, d));
+        if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+        return { y: y, m: m, d: d };
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function getDateInfo() {
+        const start = parseDateParts(CONFIG.startDate);
+        const end = parseDateParts(CONFIG.endDate);
+        const fallbackRange = String(CONFIG.startDate || "待定") + " — " + String(CONFIG.endDate || "待定");
+        if (!start || !end) {
+          return { range: fallbackRange, shortRange: fallbackRange, days: "—" };
+        }
+        const startUtc = Date.UTC(start.y, start.m - 1, start.d);
+        const endUtc = Date.UTC(end.y, end.m - 1, end.d);
+        const diffDays = Math.round((endUtc - startUtc) / 86400000) + 1;
+        const days = diffDays > 0 ? diffDays : "—";
+        const range = start.y + "." + pad2(start.m) + "." + pad2(start.d) + " — " + end.y + "." + pad2(end.m) + "." + pad2(end.d);
+        const shortRange = start.y + "." + pad2(start.m) + "." + pad2(start.d) + " — " +
+          (start.y === end.y ? "" : end.y + ".") + pad2(end.m) + "." + pad2(end.d);
+        return { range: range, shortRange: shortRange, days: days };
+      }
+
+      function readRecords() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (item) {
+            return item && typeof item === "object" && typeof item.id === "string" && item.id;
+          });
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveRecords(records) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getLatestRecord(records) {
+        return records.length ? records[records.length - 1] : null;
+      }
+
+      function randomInt(max) {
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          const buffer = new Uint32Array(1);
+          const limit = Math.floor(0x100000000 / max) * max;
+          do {
+            window.crypto.getRandomValues(buffer);
+          } while (buffer[0] >= limit);
+          return buffer[0] % max;
+        }
+        return Math.floor(Math.random() * max);
+      }
+
+      function generateId(records, batch) {
+        const used = new Set(records.map(function (record) { return record && record.id; }).filter(Boolean));
+        for (let attempt = 0; attempt < 300; attempt += 1) {
+          const id = "HC-" + batch + "-" + String(randomInt(10000)).padStart(4, "0");
+          if (!used.has(id)) return id;
+        }
+        for (let n = 0; n < 10000; n += 1) {
+          const id = "HC-" + batch + "-" + String(n).padStart(4, "0");
+          if (!used.has(id)) return id;
+        }
+        return "";
+      }
+
+      /* ============================================================
+       * 6. 弹窗、提示与复制
+       * ============================================================ */
+      let toastShowTimer = 0;
+      let toastHideTimer = 0;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        window.clearTimeout(toastShowTimer);
+        window.clearTimeout(toastHideTimer);
+        toastEl.classList.remove("is-visible");
+        toastEl.textContent = "";
+        toastShowTimer = window.setTimeout(function () {
+          toastEl.textContent = String(message || "");
+          toastEl.classList.add("is-visible");
+          toastHideTimer = window.setTimeout(function () {
+            toastEl.classList.remove("is-visible");
+          }, 3600);
+        }, 30);
+      }
+
+      function askConfirm(options) {
+        const opts = options || {};
+        const fallbackText = [opts.title, opts.message].filter(Boolean).join("\n\n");
+
+        return new Promise(function (resolve) {
+          if (!dialogEl || typeof dialogEl.showModal !== "function") {
+            resolve(window.confirm(fallbackText));
+            return;
+          }
+          if (dialogEl.open) {
+            resolve(false);
+            return;
+          }
+
+          const titleEl = document.getElementById("confirm-title");
+          const messageEl = document.getElementById("confirm-message");
+          const cancelBtn = document.getElementById("confirm-cancel");
+          const okBtn = document.getElementById("confirm-ok");
+          const iconWrap = document.getElementById("confirm-icon");
+          if (!titleEl || !messageEl || !cancelBtn || !okBtn || !iconWrap) {
+            resolve(window.confirm(fallbackText));
+            return;
+          }
+
+          titleEl.textContent = opts.title || "";
+          messageEl.textContent = opts.message || "";
+          cancelBtn.textContent = opts.cancelText || "取消";
+          okBtn.textContent = opts.confirmText || "确认";
+          okBtn.className = "btn " + (opts.danger ? "btn-danger" : "btn-primary");
+          iconWrap.className = "modal-icon" + (opts.danger ? " is-danger" : "");
+          iconWrap.innerHTML = icon(opts.danger ? "trash" : "info");
+
+          function cleanup() {
+            cancelBtn.removeEventListener("click", onCancel);
+            okBtn.removeEventListener("click", onConfirm);
+            dialogEl.removeEventListener("close", onClose);
+            dialogEl.removeEventListener("click", onBackdrop);
+            document.removeEventListener("keydown", onKeydown, true);
+            document.documentElement.classList.remove("modal-open");
+          }
+
+          function onKeydown(event) {
+            if (!dialogEl.open || event.key !== "Tab") return;
+            const focusables = [cancelBtn, okBtn];
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            if (!dialogEl.contains(active)) {
+              event.preventDefault();
+              first.focus();
+              return;
+            }
+            if (event.shiftKey && active === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && active === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+
+          function onCancel() {
+            if (dialogEl.open) dialogEl.close("cancel");
+          }
+
+          function onConfirm() {
+            if (dialogEl.open) dialogEl.close("confirm");
+          }
+
+          function onBackdrop(event) {
+            if (event.target === dialogEl) {
+              if (dialogEl.open) dialogEl.close("cancel");
+            }
+          }
+
+          function onClose() {
+            const accepted = dialogEl.returnValue === "confirm";
+            cleanup();
+            resolve(accepted);
+          }
+
+          cancelBtn.addEventListener("click", onCancel);
+          okBtn.addEventListener("click", onConfirm);
+          dialogEl.addEventListener("close", onClose);
+          dialogEl.addEventListener("click", onBackdrop);
+          document.addEventListener("keydown", onKeydown, true);
+
+          dialogEl.returnValue = "";
+          try {
+            dialogEl.showModal();
+          } catch (err) {
+            cleanup();
+            resolve(window.confirm(fallbackText));
+            return;
+          }
+          document.documentElement.classList.add("modal-open");
+          cancelBtn.focus();
+        });
+      }
+
+      async function copyText(text) {
+        const value = String(text == null ? "" : text);
+        if (!value) return false;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            return true;
+          } catch (err) {
+            /* Fall through to the legacy copy path. */
+          }
+        }
+
+        let textarea = null;
+        try {
+          const previousFocus = document.activeElement;
+          const scrollX = window.scrollX;
+          const scrollY = window.scrollY;
+          textarea = document.createElement("textarea");
+          textarea.value = value;
+          textarea.setAttribute("readonly", "");
+          textarea.setAttribute("aria-hidden", "true");
+          textarea.style.position = "fixed";
+          textarea.style.top = "0";
+          textarea.style.left = "0";
+          textarea.style.width = "1px";
+          textarea.style.height = "1px";
+          textarea.style.padding = "0";
+          textarea.style.border = "0";
+          textarea.style.opacity = "0";
+          textarea.style.fontSize = "16px";
+          textarea.style.background = "transparent";
+          document.body.appendChild(textarea);
+          textarea.focus({ preventScroll: true });
+          textarea.select();
+          textarea.setSelectionRange(0, value.length);
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          textarea = null;
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            try {
+              previousFocus.focus({ preventScroll: true });
+            } catch (err) {
+              /* Focusing the previous element is only a convenience. */
+            }
+          }
+          window.scrollTo(scrollX, scrollY);
+          return Boolean(copied);
+        } catch (err) {
+          if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+          return false;
+        }
+      }
+
+      /* ============================================================
+       * 7. 报名页
+       * ============================================================ */
+      function existingBannerHtml(record) {
+        return (
+          '<section class="existing-banner" aria-label="' + escapeHtml(COPY.signup.existingTitle + " " + record.id) + '">' +
+            '<div class="notice-main">' +
+              '<span class="notice-icon" aria-hidden="true">' + icon("check") + "</span>" +
+              '<div>' +
+                '<p class="notice-title">' + escapeHtml(COPY.signup.existingTitle) + " <strong>" + escapeHtml(record.id) + "</strong></p>" +
+                '<p class="notice-sub">' + escapeHtml(COPY.signup.existingSub) + "</p>" +
+              "</div>" +
+            "</div>" +
+            '<div class="notice-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-action="view-existing">' + escapeHtml(COPY.signup.viewExisting) + "</button>" +
+              '<button type="button" class="btn btn-outline btn-sm" data-action="reregister">' + escapeHtml(COPY.signup.reregister) + "</button>" +
+            "</div>" +
+          "</section>"
+        );
+      }
+
+      function reregisterNoticeHtml() {
+        return (
+          '<div class="reregister-banner" role="status">' +
+            "<p>" + icon("info") + "<span>" + escapeHtml(COPY.signup.reregisterNote) + "</span></p>" +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="cancel-reregister">' + escapeHtml(COPY.signup.cancelReregister) + "</button>" +
+          "</div>"
+        );
+      }
+
+      function updateBannerSlot() {
+        const slot = document.getElementById("banner-slot");
+        if (!slot) return;
+        if (state.replaceApproved && state.existingRecord) {
+          slot.innerHTML = reregisterNoticeHtml();
+        } else if (state.existingRecord) {
+          slot.innerHTML = existingBannerHtml(state.existingRecord);
+        } else {
+          slot.innerHTML = "";
+        }
+      }
+
+      function updateNameCounter() {
+        const input = document.getElementById("name");
+        const counter = document.getElementById("name-count");
+        if (!input || !counter) return;
+        const length = charCount(normalizeName(input.value));
+        counter.textContent = length + "/" + COPY.form.name.max;
+        counter.classList.toggle("is-over", length > COPY.form.name.max);
+      }
+
+      function updateGoalCount(count) {
+        const counter = document.getElementById("goals-count");
+        if (!counter) return;
+        counter.textContent = fill(COPY.form.goals.count, { n: count, max: COPY.form.goals.max });
+        counter.classList.toggle("is-full", count >= COPY.form.goals.max);
+      }
+
+      function renderSignup(options) {
+        const opts = options || {};
+        state.view = "signup";
+        document.title = COPY.signup.title;
+
+        const dates = getDateInfo();
+        const weeks = COPY.success.timeline.items.length;
+        const dailyText = fill(COPY.hero.daily, { minutes: COPY.dailyMinutes });
+        const tokens = { weeks: weeks, range: dates.range, days: dates.days, minutes: COPY.dailyMinutes };
+        const sourceHint = buildSignupSourceHint();
+        const teamDefault = CONFIG.teams.indexOf(state.params.team) >= 0 ? state.params.team : "";
+        const reminderOptions = Array.isArray(COPY.form.reminder.options) ? COPY.form.reminder.options : [];
+        const reminderDefault = reminderOptions.indexOf(COPY.form.reminder.defaultOption) >= 0
+          ? COPY.form.reminder.defaultOption
+          : (reminderOptions[0] || "");
+        const goals = Array.isArray(CONFIG.goals) ? CONFIG.goals : [];
+        const teams = Array.isArray(CONFIG.teams) ? CONFIG.teams : [];
+
+        const infoItems = (COPY.activity.items || []).map(function (item) {
+          return (
+            '<li class="info-item">' +
+              '<span class="info-icon" aria-hidden="true">' + icon(item.icon) + "</span>" +
+              '<div class="info-body">' +
+                "<h3>" + escapeHtml(item.label) + "</h3>" +
+                "<p>" + escapeHtml(fill(item.text, tokens)) + "</p>" +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+
+        const teamOptions = teams.map(function (team) {
+          return '<option value="' + escapeHtml(team) + '"' + (team === teamDefault ? " selected" : "") + ">" + escapeHtml(team) + "</option>";
+        }).join("");
+
+        const goalOptions = goals.map(function (goal) {
+          return (
+            '<label class="goal-option">' +
+              '<input type="checkbox" name="goals" value="' + escapeHtml(goal) + '" aria-describedby="goals-error">' +
+              '<span class="goal-content">' +
+                '<span class="goal-box" aria-hidden="true">' + icon("check") + "</span>" +
+                '<span class="goal-text">' + escapeHtml(goal) + "</span>" +
+              "</span>" +
+            "</label>"
+          );
+        }).join("");
+
+        const reminderChoices = reminderOptions.map(function (option) {
+          return (
+            '<label class="segment">' +
+              '<input type="radio" name="reminder" value="' + escapeHtml(option) + '"' + (option === reminderDefault ? " checked" : "") + ">" +
+              '<span class="segment-body">' + escapeHtml(option) + "</span>" +
+            "</label>"
+          );
+        }).join("");
+
+        app.innerHTML =
+          '<div id="banner-slot">' +
+            (state.replaceApproved && state.existingRecord
+              ? reregisterNoticeHtml()
+              : (state.existingRecord ? existingBannerHtml(state.existingRecord) : "")) +
+          "</div>" +
+          '<header class="hero hero-signup">' +
+            '<div class="hero-art" aria-hidden="true">' +
+              '<span class="hero-sun"></span><span class="hero-leaf hero-leaf-a"></span><span class="hero-leaf hero-leaf-b"></span>' +
+            "</div>" +
+            '<div class="hero-top">' +
+              '<span class="hero-brand">' + icon("leaf") + escapeHtml(CONFIG.activityName) + "</span>" +
+              '<span class="hero-batch">' + escapeHtml(state.batch) + "</span>" +
+            "</div>" +
+            '<h1 id="page-title" tabindex="-1">' + escapeHtml(COPY.signup.title) + "</h1>" +
+            '<p class="hero-sub">' + escapeHtml(COPY.signup.subtitle) + "</p>" +
+            '<div class="hero-meta">' +
+              "<span>" + icon("calendar") + escapeHtml(dates.shortRange) + "</span>" +
+              "<span>" + icon("clock") + escapeHtml(dailyText) + "</span>" +
+            "</div>" +
+          "</header>" +
+          (sourceHint
+            ? '<div class="source-note" role="note">' + icon("leaf") + "<p>" + escapeHtml(sourceHint) + "</p></div>"
+            : "") +
+          '<section class="card info-card" aria-labelledby="info-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.activity.eyebrow) + "</p>" +
+                '<h2 id="info-title">' + escapeHtml(COPY.activity.title) + "</h2>" +
+              "</div>" +
+              '<span class="mini-tag">' + escapeHtml(fill(COPY.activity.metaTag, tokens)) + "</span>" +
+            "</div>" +
+            '<ul class="info-list">' + infoItems + "</ul>" +
+          "</section>" +
+          '<section class="card form-card" id="signup-form-section" aria-labelledby="form-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.form.eyebrow) + "</p>" +
+                '<h2 id="form-title">' + escapeHtml(COPY.form.title) + "</h2>" +
+              "</div>" +
+              '<span class="mini-tag">' + escapeHtml(COPY.form.requiredNote) + "</span>" +
+            "</div>" +
+            '<p class="section-lead">' + escapeHtml(COPY.form.lead) + "</p>" +
+            '<form class="signup-form" id="signup-form" novalidate>' +
+              '<div class="field" data-field="name">' +
+                '<label class="field-label" for="name">' + escapeHtml(COPY.form.name.label) + requiredMark() + "</label>" +
+                '<input class="field-input" id="name" name="name" type="text" placeholder="' + escapeHtml(COPY.form.name.placeholder) + '" autocomplete="nickname" enterkeyhint="next" required aria-required="true" aria-describedby="name-hint name-error">' +
+                '<div class="field-meta">' +
+                  '<p class="hint" id="name-hint">' + escapeHtml(COPY.form.name.hint) + "</p>" +
+                  '<span class="char-count" id="name-count" aria-hidden="true">0/' + escapeHtml(COPY.form.name.max) + "</span>" +
+                "</div>" +
+                '<p class="field-error" id="name-error" role="alert" hidden></p>' +
+              "</div>" +
+              '<div class="field" data-field="team">' +
+                '<label class="field-label" for="team">' + escapeHtml(COPY.form.team.label) + requiredMark() + "</label>" +
+                '<div class="select-wrap">' +
+                  '<select class="field-input field-select" id="team" name="team" required aria-required="true" aria-describedby="team-error">' +
+                    '<option value="" disabled' + (teamDefault ? "" : " selected") + ">" + escapeHtml(COPY.form.team.placeholder) + "</option>" +
+                    teamOptions +
+                  "</select>" +
+                  '<span class="select-arrow" aria-hidden="true">' + icon("chevron-down") + "</span>" +
+                "</div>" +
+                '<p class="field-error" id="team-error" role="alert" hidden></p>' +
+              "</div>" +
+              '<div class="field" data-field="contact">' +
+                '<label class="field-label" for="contact">' + escapeHtml(COPY.form.contact.label) + '<span class="optional-badge">' + escapeHtml(COPY.form.contact.optional) + "</span></label>" +
+                '<input class="field-input" id="contact" name="contact" type="text" placeholder="' + escapeHtml(COPY.form.contact.placeholder) + '" autocomplete="tel" autocapitalize="off" spellcheck="false" aria-describedby="contact-hint contact-error">' +
+                '<p class="hint" id="contact-hint">' + escapeHtml(COPY.form.contact.hint) + "</p>" +
+                '<p class="field-error" id="contact-error" role="alert" hidden></p>' +
+              "</div>" +
+              '<fieldset class="field field-goals" data-field="goals" aria-required="true" aria-describedby="goals-hint goals-error">' +
+                '<legend class="field-label">' + escapeHtml(COPY.form.goals.label) + requiredMark() + '<span class="legend-aside">' + escapeHtml(COPY.form.goals.pick) + "</span></legend>" +
+                '<p class="hint" id="goals-hint">' + escapeHtml(COPY.form.goals.hint) + "</p>" +
+                '<div class="goal-grid">' + goalOptions + "</div>" +
+                '<div class="goal-footer">' +
+                  '<p class="field-error" id="goals-error" role="alert" hidden></p>' +
+                  '<span class="goal-count" id="goals-count" aria-live="polite">' + escapeHtml(fill(COPY.form.goals.count, { n: 0, max: COPY.form.goals.max })) + "</span>" +
+                "</div>" +
+              "</fieldset>" +
+              '<fieldset class="field field-reminder" data-field="reminder" aria-describedby="reminder-hint reminder-error">' +
+                '<legend class="field-label">' + escapeHtml(COPY.form.reminder.label) + "</legend>" +
+                '<div class="segmented">' + reminderChoices + "</div>" +
+                '<p class="hint" id="reminder-hint">' + escapeHtml(COPY.form.reminder.hint) + "</p>" +
+                '<p class="field-error" id="reminder-error" role="alert" hidden></p>' +
+              "</fieldset>" +
+              '<div class="field field-consent" data-field="consent">' +
+                '<label class="consent-option">' +
+                  '<input type="checkbox" id="consent" name="consent" required aria-describedby="consent-note consent-error">' +
+                  '<span class="consent-content">' +
+                    '<span class="goal-box" aria-hidden="true">' + icon("check") + "</span>" +
+                    '<span class="consent-text">' + escapeHtml(COPY.form.consent.text) + "</span>" +
+                  "</span>" +
+                "</label>" +
+                '<p class="hint consent-note" id="consent-note">' + escapeHtml(COPY.form.consent.note) + "</p>" +
+                '<p class="field-error" id="consent-error" role="alert" hidden></p>' +
+              "</div>" +
+              '<p class="form-error" id="form-error" role="alert" tabindex="-1" hidden></p>' +
+              '<button type="submit" class="btn btn-primary btn-lg btn-block submit-btn" id="submit-btn">' + escapeHtml(COPY.form.submit) + icon("arrow-right") + "</button>" +
+            "</form>" +
+          "</section>";
+
+        bindSignupForm();
+
+        if (opts.focus) {
+          window.scrollTo(0, 0);
+          focusPageTitle();
+        }
+      }
+
+      function setFieldError(field, message) {
+        const errorEl = document.getElementById(field + "-error");
+        if (errorEl) {
+          if (message) {
+            errorEl.textContent = message;
+            errorEl.hidden = false;
+          } else {
+            errorEl.textContent = "";
+            errorEl.hidden = true;
+          }
+        }
+
+        const wrap = app.querySelector('[data-field="' + field + '"]');
+        if (wrap) wrap.classList.toggle("has-error", Boolean(message));
+
+        let controls = [];
+        if (field === "goals") {
+          controls = Array.prototype.slice.call(app.querySelectorAll('input[name="goals"]'));
+        } else if (field === "reminder") {
+          controls = Array.prototype.slice.call(app.querySelectorAll('input[name="reminder"]'));
+        } else {
+          const control = document.getElementById(field);
+          if (control) controls.push(control);
+        }
+        controls.forEach(function (control) {
+          control.setAttribute("aria-invalid", message ? "true" : "false");
+        });
+      }
+
+      function showGoalNotice(message, invalid) {
+        const errorEl = document.getElementById("goals-error");
+        if (errorEl) {
+          if (message) {
+            errorEl.textContent = message;
+            errorEl.hidden = false;
+          } else {
+            errorEl.textContent = "";
+            errorEl.hidden = true;
+          }
+        }
+        const wrap = app.querySelector('.field[data-field="goals"]');
+        if (wrap) wrap.classList.toggle("has-error", Boolean(message) && Boolean(invalid));
+        const boxes = app.querySelectorAll('input[name="goals"]');
+        Array.prototype.forEach.call(boxes, function (box) {
+          box.setAttribute("aria-invalid", message && invalid ? "true" : "false");
+        });
+      }
+
+      function formErrorReset() {
+        const el = document.getElementById("form-error");
+        if (!el) return;
+        el.hidden = true;
+        el.textContent = "";
+      }
+
+      function showFormError(message) {
+        const el = document.getElementById("form-error");
+        if (!el) return;
+        el.textContent = message;
+        el.hidden = false;
+        try {
+          el.focus({ preventScroll: true });
+        } catch (err) {
+          el.focus();
+        }
+        el.scrollIntoView({ block: "center", behavior: scrollBehavior() });
+      }
+
+      function validateName() {
+        const input = document.getElementById("name");
+        const value = normalizeName(input ? input.value : "");
+        const length = charCount(value);
+        if (!value) return { valid: false, message: COPY.form.name.errors.required };
+        if (length < COPY.form.name.min) return { valid: false, message: fill(COPY.form.name.errors.short, { min: COPY.form.name.min }) };
+        if (length > COPY.form.name.max) return { valid: false, message: fill(COPY.form.name.errors.long, { max: COPY.form.name.max }) };
+        return { valid: true, value: value };
+      }
+
+      function validateTeam() {
+        const select = document.getElementById("team");
+        const value = select ? select.value : "";
+        const teams = Array.isArray(CONFIG.teams) ? CONFIG.teams : [];
+        if (!value) return { valid: false, message: COPY.form.team.errors.required };
+        if (teams.indexOf(value) < 0) return { valid: false, message: COPY.form.team.errors.invalid };
+        return { valid: true, value: value };
+      }
+
+      function validateContact() {
+        const input = document.getElementById("contact");
+        const value = normalizeContact(input ? input.value : "");
+        if (!value) return { valid: true, value: "" };
+        if (charCount(value) > COPY.form.contact.max) {
+          return { valid: false, message: fill(COPY.form.contact.errors.long, { max: COPY.form.contact.max }) };
+        }
+        const compact = value.replace(/[\s-]/g, "");
+        if (/^\+?\d+$/.test(compact)) {
+          const local = compact.replace(/^(?:\+?86)/, "");
+          if (!/^1[3-9]\d{9}$/.test(local)) {
+            return { valid: false, message: COPY.form.contact.errors.phone };
+          }
+        }
+        return { valid: true, value: value };
+      }
+
+      function validateGoals() {
+        const checked = Array.prototype.slice.call(app.querySelectorAll('input[name="goals"]:checked'));
+        if (checked.length < COPY.form.goals.min) {
+          return { valid: false, message: fill(COPY.form.goals.errors.none, { min: COPY.form.goals.min }), value: [] };
+        }
+        if (checked.length > COPY.form.goals.max) {
+          return { valid: false, message: fill(COPY.form.goals.errors.tooManySubmit, { max: COPY.form.goals.max }), value: [] };
+        }
+        return { valid: true, value: checked.map(function (box) { return box.value; }) };
+      }
+
+      function validateReminder() {
+        const checked = app.querySelector('input[name="reminder"]:checked');
+        if (!checked) return { valid: false, message: COPY.form.reminder.errors.required };
+        return { valid: true, value: checked.value };
+      }
+
+      function validateConsent() {
+        const checkbox = document.getElementById("consent");
+        if (!checkbox || !checkbox.checked) return { valid: false, message: COPY.form.consent.errors.required };
+        return { valid: true, value: true };
+      }
+
+      function focusInvalidField(field) {
+        let target = null;
+        if (field === "goals") target = app.querySelector('input[name="goals"]');
+        else if (field === "consent") target = document.getElementById("consent");
+        else if (field === "reminder") target = app.querySelector('input[name="reminder"]') || null;
+        else target = document.getElementById(field);
+        if (!target) return;
+        try {
+          target.focus({ preventScroll: true });
+        } catch (err) {
+          target.focus();
+        }
+        let scrollTarget = target;
+        if (field === "goals") scrollTarget = app.querySelector(".goal-grid") || target;
+        if (field === "consent") scrollTarget = app.querySelector(".consent-content") || target;
+        if (field === "reminder") scrollTarget = app.querySelector(".segmented") || target;
+        if (scrollTarget && typeof scrollTarget.scrollIntoView === "function") {
+          scrollTarget.scrollIntoView({ block: "center", behavior: scrollBehavior() });
+        }
+      }
+
+      function bindSignupForm() {
+        const form = document.getElementById("signup-form");
+        if (!form) return;
+
+        updateNameCounter();
+        updateGoalCount(0);
+
+        form.addEventListener("input", function (event) {
+          const target = event.target;
+          if (!target) return;
+
+          if (target.id === "name") {
+            updateNameCounter();
+            const errorEl = document.getElementById("name-error");
+            if (errorEl && !errorEl.hidden) {
+              const result = validateName();
+              setFieldError("name", result.valid ? "" : result.message);
+            }
+          } else if (target.id === "contact") {
+            const errorEl = document.getElementById("contact-error");
+            if (errorEl && !errorEl.hidden) {
+              const result = validateContact();
+              setFieldError("contact", result.valid ? "" : result.message);
+            }
+          }
+          formErrorReset();
+        });
+
+        form.addEventListener("change", function (event) {
+          const target = event.target;
+          if (!target) return;
+
+          if (target.id === "team") {
+            const errorEl = document.getElementById("team-error");
+            if (errorEl && !errorEl.hidden) {
+              const result = validateTeam();
+              setFieldError("team", result.valid ? "" : result.message);
+            }
+          } else if (target.name === "goals" && target.type === "checkbox") {
+            const boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="goals"]'));
+            let checked = boxes.filter(function (box) { return box.checked; });
+            if (target.checked && checked.length > COPY.form.goals.max) {
+              target.checked = false;
+              checked = boxes.filter(function (box) { return box.checked; });
+              updateGoalCount(checked.length);
+              showGoalNotice(fill(COPY.form.goals.errors.tooMany, { max: COPY.form.goals.max }), false);
+              return;
+            }
+            const count = checked.length;
+            updateGoalCount(count);
+            const errorEl = document.getElementById("goals-error");
+            const errorVisible = errorEl && !errorEl.hidden;
+            if (count > COPY.form.goals.max) {
+              showGoalNotice(fill(COPY.form.goals.errors.tooManySubmit, { max: COPY.form.goals.max }), true);
+            } else if (count < COPY.form.goals.min) {
+              if (errorVisible) showGoalNotice(fill(COPY.form.goals.errors.none, { min: COPY.form.goals.min }), true);
+              else showGoalNotice("", false);
+            } else {
+              showGoalNotice("", false);
+            }
+          } else if (target.name === "reminder") {
+            const errorEl = document.getElementById("reminder-error");
+            if (errorEl && !errorEl.hidden) {
+              const result = validateReminder();
+              setFieldError("reminder", result.valid ? "" : result.message);
+            }
+          } else if (target.id === "consent") {
+            const errorEl = document.getElementById("consent-error");
+            if (errorEl && !errorEl.hidden) {
+              const result = validateConsent();
+              setFieldError("consent", result.valid ? "" : result.message);
+            }
+          }
+          formErrorReset();
+        });
+
+        form.addEventListener("submit", handleSignupSubmit);
+      }
+
+      async function handleSignupSubmit(event) {
+        event.preventDefault();
+        formErrorReset();
+
+        const nameResult = validateName();
+        const teamResult = validateTeam();
+        const contactResult = validateContact();
+        const goalsResult = validateGoals();
+        const reminderResult = validateReminder();
+        const consentResult = validateConsent();
+
+        setFieldError("name", nameResult.valid ? "" : nameResult.message);
+        setFieldError("team", teamResult.valid ? "" : teamResult.message);
+        setFieldError("contact", contactResult.valid ? "" : contactResult.message);
+        updateGoalCount(app.querySelectorAll('input[name="goals"]:checked').length);
+        showGoalNotice(goalsResult.valid ? "" : goalsResult.message, !goalsResult.valid);
+        setFieldError("reminder", reminderResult.valid ? "" : reminderResult.message);
+        setFieldError("consent", consentResult.valid ? "" : consentResult.message);
+
+        const results = {
+          name: nameResult,
+          team: teamResult,
+          contact: contactResult,
+          goals: goalsResult,
+          reminder: reminderResult,
+          consent: consentResult
+        };
+        const order = ["name", "team", "contact", "goals", "reminder", "consent"];
+        const firstInvalid = order.find(function (field) { return !results[field].valid; });
+        if (firstInvalid) {
+          focusInvalidField(firstInvalid);
+          return;
+        }
+
+        if (state.existingRecord && !state.replaceApproved) {
+          const accepted = await askConfirm({
+            title: COPY.form.replaceDialog.title,
+            message: fill(COPY.form.replaceDialog.message, { id: state.existingRecord.id }),
+            confirmText: COPY.form.replaceDialog.confirm,
+            cancelText: COPY.form.replaceDialog.cancel
+          });
+          if (!accepted) return;
+          state.replaceApproved = true;
+        }
+
+        const records = readRecords();
+        const id = generateId(records, state.batch);
+        if (!id) {
+          showFormError(COPY.form.errors.idExhausted);
+          return;
+        }
+
+        const record = {
+          id: id,
+          name: nameResult.value,
+          team: teamResult.value,
+          contact: contactResult.value || "",
+          goals: goalsResult.value,
+          reminder: reminderResult.value,
+          consent: true,
+          source: state.params.source || "",
+          ending: state.params.ending || "",
+          batch: state.batch,
+          createdAt: new Date().toISOString(),
+          from: state.params.from || ""
+        };
+
+        let updatedRecords;
+        if (state.replaceApproved && state.existingRecord) {
+          const index = records.findIndex(function (item) { return item.id === state.existingRecord.id; });
+          if (index >= 0) {
+            updatedRecords = records.slice();
+            updatedRecords[index] = record;
+          } else {
+            updatedRecords = records.concat(record);
+          }
+        } else {
+          updatedRecords = records.concat(record);
+        }
+
+        if (!saveRecords(updatedRecords)) {
+          showFormError(COPY.form.errors.storage);
+          return;
+        }
+
+        state.records = updatedRecords;
+        state.existingRecord = record;
+        state.currentRecord = record;
+        state.replaceApproved = false;
+        renderSuccess(record, { focus: true });
+      }
+
+      /* ============================================================
+       * 8. 报名成功页
+       * ============================================================ */
+      function renderSuccess(record, options) {
+        const opts = options || {};
+        state.view = "success";
+        state.currentRecord = record;
+        document.title = COPY.success.title + " · " + CONFIG.activityName;
+
+        const checkinUrl = safeUrl(CONFIG.checkinUrl);
+        const gameUrl = safeUrl(CONFIG.gameUrl);
+        const timeline = COPY.success.timeline;
+        const items = Array.isArray(timeline.items) ? timeline.items : [];
+        const currentWeek = 1;
+        const weekText = fill(timeline.progress, { current: currentWeek, total: items.length });
+        const weekAria = fill(timeline.progressAria, { current: currentWeek, total: items.length });
+        const sourceText = describeRecordSource(record);
+        const name = record.name || "—";
+        const team = record.team || "—";
+        const batch = record.batch || state.batch;
+        const reminder = record.reminder || "";
+        const goals = Array.isArray(record.goals) ? record.goals : [];
+        const hasContact = Boolean(record.contact && String(record.contact).trim());
+
+        const timelineHtml = items.map(function (item, index) {
+          const isCurrent = index === 0;
+          return (
+            '<li class="timeline-item' + (isCurrent ? " is-current" : "") + '">' +
+              '<span class="timeline-marker" aria-hidden="true">' + (index + 1) + "</span>" +
+              '<div class="timeline-body">' +
+                '<div class="timeline-head">' +
+                  "<h3>" + escapeHtml(item.week) + " · " + escapeHtml(item.stage) + "</h3>" +
+                  (isCurrent ? '<span class="current-tag">' + escapeHtml(timeline.currentTag) + "</span>" : "") +
+                "</div>" +
+                "<p>" + escapeHtml(item.text) + "</p>" +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+
+        const goalTags = goals.map(function (goal) {
+          return "<li>" + escapeHtml(goal) + "</li>";
+        }).join("");
+
+        const stepTemplates = Array.isArray(COPY.success.join.steps) ? COPY.success.join.steps : [];
+        const stepsHtml = stepTemplates.map(function (step, index) {
+          return (
+            "<li>" +
+              '<span class="step-num" aria-hidden="true">' + (index + 1) + "</span>" +
+              "<p>" + escapeHtml(fill(step, { reminder: reminder })) + "</p>" +
+            "</li>"
+          );
+        }).join("");
+
+        const entryButton = checkinUrl
+          ? '<a class="btn btn-primary btn-lg btn-block" id="checkin-link" href="' + escapeHtml(checkinUrl) + '">' + escapeHtml(COPY.success.entry.button) + icon("arrow-right") + "</a>"
+          : '<button type="button" class="btn btn-primary btn-lg btn-block" id="checkin-button" data-action="checkin-missing">' + escapeHtml(COPY.success.entry.button) + icon("arrow-right") + "</button>" +
+            '<p class="entry-hint" id="checkin-fallback" role="status">' + escapeHtml(COPY.success.entry.unavailable) + "</p>";
+
+        const gameButton = gameUrl
+          ? '<a class="btn btn-secondary btn-block" href="' + escapeHtml(gameUrl) + '">' + icon("arrow-left") + escapeHtml(COPY.success.entry.backGame) + "</a>"
+          : "";
+
+        const entryHint = checkinUrl
+          ? '<p class="hint" id="checkin-hint">' + escapeHtml(COPY.success.entry.urlHint) + "</p>"
+          : '<p class="hint" id="checkin-hint">' + escapeHtml(COPY.success.entry.disabledCopyHint) + "</p>";
+
+        app.innerHTML =
+          '<header class="hero success-hero">' +
+            '<div class="hero-art" aria-hidden="true">' +
+              '<span class="hero-sun"></span><span class="hero-leaf hero-leaf-a"></span><span class="hero-leaf hero-leaf-b"></span>' +
+            "</div>" +
+            '<div class="hero-top">' +
+              '<span class="hero-brand">' + icon("leaf") + escapeHtml(CONFIG.activityName) + "</span>" +
+              '<span class="hero-batch">' + escapeHtml(batch) + "</span>" +
+            "</div>" +
+            '<div class="hero-mark" aria-hidden="true">' + icon("check") + "</div>" +
+            '<h1 id="page-title" tabindex="-1">' + escapeHtml(COPY.success.title) + "</h1>" +
+            '<p class="hero-sub">' + escapeHtml(fill(COPY.success.subtitle, { name: name })) + "</p>" +
+            '<div class="id-ticket">' +
+              '<span class="ticket-label">' + escapeHtml(COPY.success.ticketLabel) + "</span>" +
+              '<strong class="ticket-id" id="ticket-id">' + escapeHtml(record.id) + "</strong>" +
+              '<span class="ticket-hint">' + escapeHtml(COPY.success.ticketHint) + "</span>" +
+              '<button type="button" class="ticket-copy" data-action="copy-id">' + icon("copy") + "<span>" + escapeHtml(COPY.success.copyId) + "</span></button>" +
+            "</div>" +
+          "</header>" +
+          '<section class="card checkin-card" aria-labelledby="checkin-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.success.entry.eyebrow) + "</p>" +
+                '<h2 id="checkin-title">' + escapeHtml(COPY.success.entry.title) + "</h2>" +
+              "</div>" +
+              '<span class="week-pill">' + escapeHtml(weekText) + "</span>" +
+            "</div>" +
+            '<p class="section-lead">' + escapeHtml(COPY.success.entry.lead) + "</p>" +
+            '<div class="entry-cta">' + entryButton + "</div>" +
+            '<div class="entry-tools">' +
+              '<button type="button" class="btn btn-secondary btn-block" data-action="copy-checkin"' + (checkinUrl ? "" : " disabled") + ' aria-describedby="checkin-hint">' + icon("copy") + escapeHtml(COPY.success.entry.copyLink) + "</button>" +
+              gameButton +
+              entryHint +
+            "</div>" +
+          "</section>" +
+          '<section class="card timeline-card" aria-labelledby="timeline-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(timeline.eyebrow) + "</p>" +
+                '<h2 id="timeline-title">' + escapeHtml(timeline.title) + "</h2>" +
+              "</div>" +
+            "</div>" +
+            '<div class="week-progress" role="img" aria-label="' + escapeHtml(weekAria) + '" style="grid-template-columns: repeat(' + Math.max(items.length, 1) + ', minmax(0, 1fr));">' +
+              items.map(function (item, index) {
+                return '<span class="week-seg' + (index === 0 ? " is-current" : "") + '"></span>';
+              }).join("") +
+            "</div>" +
+            '<ol class="timeline">' + timelineHtml + "</ol>" +
+          "</section>" +
+          '<section class="card details-card" aria-labelledby="details-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.success.details.eyebrow) + "</p>" +
+                '<h2 id="details-title">' + escapeHtml(COPY.success.details.title) + "</h2>" +
+              "</div>" +
+            "</div>" +
+            '<dl class="detail-list">' +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.name) + "</dt><dd>" + escapeHtml(name) + "</dd></div>" +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.team) + "</dt><dd>" + escapeHtml(team) + "</dd></div>" +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.goals) + '</dt><dd><ul class="goal-tags">' + goalTags + "</ul></dd></div>" +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.reminder) + "</dt><dd>" + escapeHtml(reminder || "—") + "</dd></div>" +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.batch) + "</dt><dd>" + escapeHtml(batch) + "</dd></div>" +
+              '<div class="detail-row"><dt>' + escapeHtml(COPY.success.details.labels.source) + "</dt><dd>" + escapeHtml(sourceText) + "</dd></div>" +
+            "</dl>" +
+            (hasContact ? '<p class="privacy-line">' + icon("shield") + "<span>" + escapeHtml(COPY.success.details.contactSaved) + "</span></p>" : "") +
+          "</section>" +
+          '<section class="card join-card" aria-labelledby="join-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.success.join.eyebrow) + "</p>" +
+                '<h2 id="join-title">' + escapeHtml(COPY.success.join.title) + "</h2>" +
+              "</div>" +
+            "</div>" +
+            (stepsHtml ? '<ol class="join-steps">' + stepsHtml + "</ol>" : "") +
+            '<div class="contact-box">' +
+              '<span class="contact-icon" aria-hidden="true">' + icon("users") + "</span>" +
+              '<div class="contact-info">' +
+                '<span class="contact-label">' + escapeHtml(COPY.success.join.contactLabel) + "</span>" +
+                "<strong>" + escapeHtml(CONFIG.contactName) + "</strong>" +
+                "<p>" + escapeHtml(CONFIG.contactInfo) + "</p>" +
+              "</div>" +
+            "</div>" +
+          "</section>" +
+          '<div class="center-link">' +
+            '<button type="button" class="text-btn" data-action="back-to-signup">' + icon("arrow-left") + escapeHtml(COPY.success.backToSignup) + "</button>" +
+          "</div>";
+
+        if (opts.focus !== false) {
+          window.scrollTo(0, 0);
+          focusPageTitle();
+        }
+      }
+
+      /* ============================================================
+       * 9. 管理端
+       * ============================================================ */
+      function maskContact(raw) {
+        const text = String(raw == null ? "" : raw).trim();
+        if (!text) return "";
+        const compact = text.replace(/[\s-]/g, "");
+        const phoneMatch = compact.match(/^(?:\+?86)?(1[3-9]\d{9})$/);
+        if (phoneMatch) {
+          const phone = phoneMatch[1];
+          return phone.slice(0, 3) + "****" + phone.slice(-4);
+        }
+        if (text.indexOf("@") > 0) {
+          const parts = text.split("@");
+          const local = parts.shift();
+          return local.slice(0, Math.min(2, local.length)) + "***@" + parts.join("@");
+        }
+        const chars = Array.from(text);
+        if (chars.length <= 2) return (chars[0] || "*") + "***";
+        if (chars.length <= 4) return chars[0] + "***" + chars[chars.length - 1];
+        return chars.slice(0, 2).join("") + "***" + chars.slice(-2).join("");
+      }
+
+      function csvCell(value) {
+        let text = value == null ? "" : String(value);
+        text = text.replace(/\r\n|\r|\n/g, " ");
+        if (/^[=+\-@\t]/.test(text)) text = "'" + text;
+        return '"' + text.replace(/"/g, '""') + '"';
+      }
+
+      function formatDateTime(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate()) + " " +
+          pad2(date.getHours()) + ":" + pad2(date.getMinutes()) + ":" + pad2(date.getSeconds());
+      }
+
+      function fileStamp(date) {
+        return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate()) + "-" +
+          pad2(date.getHours()) + pad2(date.getMinutes()) + pad2(date.getSeconds());
+      }
+
+      function buildCsv(records, mask) {
+        const rows = [CSV_HEADERS];
+        records.forEach(function (record) {
+          const contact = String(record.contact || "");
+          rows.push([
+            record.id || "",
+            record.name || "",
+            record.team || "",
+            mask ? maskContact(contact) : contact,
+            Array.isArray(record.goals) ? record.goals.join("；") : "",
+            record.reminder || "",
+            record.source || "",
+            record.ending || "",
+            record.batch || "",
+            record.from || "",
+            record.consent === true ? "是" : "否",
+            formatDateTime(record.createdAt)
+          ]);
+        });
+        return rows.map(function (row) {
+          return row.map(csvCell).join(",");
+        }).join("\r\n") + "\r\n";
+      }
+
+      function buildDistribution(records, type) {
+        const counts = new Map();
+        let initialOrder = [];
+        if (type === "goals") {
+          (Array.isArray(CONFIG.goals) ? CONFIG.goals : []).forEach(function (goal) {
+            counts.set(goal, 0);
+            initialOrder.push(goal);
+          });
+          records.forEach(function (record) {
+            const goals = Array.isArray(record.goals) ? record.goals : [];
+            goals.forEach(function (goal) {
+              const key = String(goal);
+              if (!counts.has(key)) {
+                counts.set(key, 0);
+                initialOrder.push(key);
+              }
+              counts.set(key, counts.get(key) + 1);
+            });
+          });
+        } else if (type === "teams") {
+          (Array.isArray(CONFIG.teams) ? CONFIG.teams : []).forEach(function (team) {
+            counts.set(team, 0);
+            initialOrder.push(team);
+          });
+          records.forEach(function (record) {
+            const key = record.team ? String(record.team) : COPY.admin.dist.unfilled;
+            if (!counts.has(key)) {
+              counts.set(key, 0);
+              initialOrder.push(key);
+            }
+            counts.set(key, counts.get(key) + 1);
+          });
+        } else {
+          records.forEach(function (record) {
+            const key = record.source ? String(record.source) : "";
+            if (!counts.has(key)) {
+              counts.set(key, 0);
+              initialOrder.push(key);
+            }
+            counts.set(key, counts.get(key) + 1);
+          });
+        }
+
+        const entries = initialOrder.map(function (key, index) {
+          let label = key;
+          if (type === "sources") {
+            label = key ? sourceDisplay(key) : COPY.admin.dist.unmarked;
+          } else if (type === "teams" && key === COPY.admin.dist.unfilled) {
+            label = COPY.admin.dist.unfilled;
+          }
+          return { key: key, label: label, count: counts.get(key) || 0, order: index };
+        });
+
+        entries.sort(function (a, b) {
+          if (b.count !== a.count) return b.count - a.count;
+          return a.order - b.order;
+        });
+
+        const sum = entries.reduce(function (total, entry) { return total + entry.count; }, 0);
+        const max = entries.reduce(function (top, entry) { return Math.max(top, entry.count); }, 0);
+        return { entries: entries, sum: sum, max: max };
+      }
+
+      function distributionCard(config, data, tone) {
+        if (!config) return "";
+        const rows = data.entries.map(function (entry) {
+          const width = data.max > 0 && entry.count > 0 ? Math.max(6, Math.round(entry.count / data.max * 100)) : 0;
+          return (
+            '<li class="dist-item">' +
+              '<div class="dist-head">' +
+                '<span class="dist-label">' + escapeHtml(entry.label) + "</span>" +
+                '<span class="dist-count"><strong>' + entry.count + "</strong></span>" +
+              "</div>" +
+              '<div class="dist-bar" aria-hidden="true"><span style="width:' + width + '%"></span></div>' +
+            "</li>"
+          );
+        }).join("");
+
+        return (
+          '<section class="card dist-card" data-tone="' + escapeHtml(tone) + '" aria-labelledby="dist-' + escapeHtml(config.key) + '-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(config.eyebrow) + "</p>" +
+                '<h2 id="dist-' + escapeHtml(config.key) + '-title">' + escapeHtml(config.title) + "</h2>" +
+              "</div>" +
+              '<span class="mini-tag">' + escapeHtml(fill(config.unit, { n: data.sum })) + "</span>" +
+            "</div>" +
+            (data.sum > 0 ? '<ul class="dist-list">' + rows + "</ul>" : '<p class="empty-state">' + escapeHtml(COPY.admin.dist.empty) + "</p>") +
+          "</section>"
+        );
+      }
+
+      function renderAdmin(options) {
+        const opts = options || {};
+        state.view = "admin";
+        document.title = COPY.admin.title + " · " + CONFIG.activityName;
+
+        const records = readRecords();
+        state.records = records;
+        const total = records.length;
+        const teamSet = new Set();
+        let contactCount = 0;
+        records.forEach(function (record) {
+          if (record.team) teamSet.add(String(record.team));
+          if (record.contact && String(record.contact).trim()) contactCount += 1;
+        });
+
+        const goalData = buildDistribution(records, "goals");
+        const teamData = buildDistribution(records, "teams");
+        const sourceData = buildDistribution(records, "sources");
+        const baseHref = getBaseHref();
+        const defaultKey = CONFIG.adminKey === "change-me";
+
+        app.innerHTML =
+          '<header class="hero admin-hero">' +
+            '<div class="hero-art" aria-hidden="true">' +
+              '<span class="hero-sun"></span><span class="hero-leaf hero-leaf-a"></span><span class="hero-leaf hero-leaf-b"></span>' +
+            "</div>" +
+            '<div class="hero-top">' +
+              '<span class="hero-brand">' + icon("shield") + escapeHtml(COPY.admin.brand) + "</span>" +
+              '<a class="hero-link" href="' + escapeHtml(baseHref) + '">' + escapeHtml(COPY.admin.back) + "</a>" +
+            "</div>" +
+            '<p class="hero-eyebrow">' + escapeHtml(COPY.admin.eyebrow) + "</p>" +
+            '<h1 id="page-title" tabindex="-1">' + escapeHtml(COPY.admin.title) + "</h1>" +
+            '<p class="hero-sub">' + escapeHtml(fill(COPY.admin.subtitle, { activityName: CONFIG.activityName })) + "</p>" +
+            '<div class="hero-meta">' +
+              "<span>" + icon("calendar") + escapeHtml(fill(COPY.admin.metaBatch, { batch: state.batch })) + "</span>" +
+              "<span>" + icon("lock") + escapeHtml(COPY.admin.metaLocal) + "</span>" +
+            "</div>" +
+          "</header>" +
+          '<section class="card notice-card" aria-label="' + escapeHtml(COPY.admin.noticeAria) + '">' +
+            '<div class="notice-line">' + icon("info") + "<p>" + escapeHtml(COPY.admin.notices.demo) + "</p></div>" +
+            '<div class="notice-line">' + icon("shield") + "<p>" + escapeHtml(COPY.admin.notices.security) + "</p></div>" +
+            (defaultKey ? '<div class="notice-line notice-warn">' + icon("lock") + "<p>" + escapeHtml(COPY.admin.notices.defaultKey) + "</p></div>" : "") +
+          "</section>" +
+          '<section class="admin-overview" aria-label="' + escapeHtml(COPY.admin.overview.aria) + '">' +
+            '<div class="stat-card stat-total">' +
+              "<div>" +
+                '<span class="stat-label">' + escapeHtml(COPY.admin.overview.total) + "</span>" +
+                '<p class="stat-foot">' + escapeHtml(COPY.admin.overview.totalFoot) + "</p>" +
+              "</div>" +
+              '<div class="stat-total-num"><strong>' + total + "</strong><span>" + escapeHtml(COPY.admin.overview.unit) + "</span></div>" +
+            "</div>" +
+            '<div class="stat-card stat-mini">' +
+              '<span class="stat-label">' + escapeHtml(COPY.admin.overview.teamCount) + "</span>" +
+              "<strong>" + teamSet.size + "</strong>" +
+            "</div>" +
+            '<div class="stat-card stat-mini">' +
+              '<span class="stat-label">' + escapeHtml(COPY.admin.overview.contactCount) + "</span>" +
+              "<strong>" + contactCount + "</strong>" +
+            "</div>" +
+          "</section>" +
+          distributionCard(COPY.admin.dist.goals, goalData, "green") +
+          distributionCard(COPY.admin.dist.teams, teamData, "amber") +
+          distributionCard(COPY.admin.dist.sources, sourceData, "clay") +
+          '<section class="card data-card" aria-labelledby="data-title">' +
+            '<div class="section-heading">' +
+              "<div>" +
+                '<p class="eyebrow">' + escapeHtml(COPY.admin.data.eyebrow) + "</p>" +
+                '<h2 id="data-title">' + escapeHtml(COPY.admin.data.title) + "</h2>" +
+              "</div>" +
+            "</div>" +
+            '<label class="consent-option mask-option">' +
+              '<input type="checkbox" id="mask-contact" checked>' +
+              '<span class="consent-content">' +
+                '<span class="goal-box" aria-hidden="true">' + icon("check") + "</span>" +
+                '<span class="consent-text">' +
+                  "<strong>" + escapeHtml(COPY.admin.data.maskLabel) + "</strong>" +
+                  "<small>" + escapeHtml(COPY.admin.data.maskHint) + "</small>" +
+                "</span>" +
+              "</span>" +
+            "</label>" +
+            '<div class="data-actions">' +
+              '<button type="button" class="btn btn-primary btn-block" id="export-csv" data-action="export-csv"' + (total ? "" : " disabled") + ">" + icon("download") + escapeHtml(COPY.admin.data.export) + "</button>" +
+              '<button type="button" class="btn btn-danger-outline btn-block" id="clear-data" data-action="clear-data"' + (total ? "" : " disabled") + ">" + icon("trash") + escapeHtml(COPY.admin.data.clear) + "</button>" +
+            "</div>" +
+            '<p class="hint">' + escapeHtml(COPY.admin.data.hint) + "</p>" +
+          "</section>";
+
+        if (opts.focus) {
+          window.scrollTo(0, 0);
+          focusPageTitle();
+        }
+      }
+
+      function renderDenied() {
+        state.view = "denied";
+        document.title = COPY.admin.denied.title + " · " + CONFIG.activityName;
+        const baseHref = getBaseHref();
+
+        app.innerHTML =
+          '<header class="hero denied-hero">' +
+            '<div class="hero-art" aria-hidden="true">' +
+              '<span class="hero-sun"></span><span class="hero-leaf hero-leaf-a"></span><span class="hero-leaf hero-leaf-b"></span>' +
+            "</div>" +
+            '<div class="hero-top">' +
+              '<span class="hero-brand">' + icon("leaf") + escapeHtml(CONFIG.activityName) + "</span>" +
+            "</div>" +
+            '<div class="hero-mark" aria-hidden="true">' + icon("lock") + "</div>" +
+            '<h1 id="page-title" tabindex="-1">' + escapeHtml(COPY.admin.denied.title) + "</h1>" +
+            '<p class="hero-sub">' + escapeHtml(COPY.admin.denied.message) + "</p>" +
+            '<a class="btn btn-light btn-lg btn-block" href="' + escapeHtml(baseHref) + '">' + escapeHtml(COPY.admin.back) + "</a>" +
+          "</header>";
+      }
+
+      /* ============================================================
+       * 10. 操作事件
+       * ============================================================ */
+      async function handleExportCsv() {
+        const records = readRecords();
+        state.records = records;
+        if (!records.length) {
+          renderAdmin({ focus: false });
+          showToast(COPY.admin.data.exportEmpty);
+          return;
+        }
+
+        const maskEl = document.getElementById("mask-contact");
+        const shouldMask = maskEl ? maskEl.checked : true;
+        const csv = buildCsv(records, shouldMask);
+        const batchPart = String(state.batch || "batch").replace(/[^A-Za-z0-9_-]/g, "") || "batch";
+        const filename = "health-checkin-" + batchPart + "-" + fileStamp(new Date()) + ".csv";
+
+        try {
+          const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = filename;
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          showToast(shouldMask ? COPY.admin.data.exportMasked : COPY.admin.data.exportFull);
+        } catch (err) {
+          showToast(COPY.admin.data.exportFail);
+        }
+      }
+
+      async function handleClearData() {
+        const records = readRecords();
+        state.records = records;
+        const total = records.length;
+        if (!total) {
+          renderAdmin({ focus: false });
+          return;
+        }
+
+        const accepted = await askConfirm({
+          title: COPY.admin.data.clearDialog.title,
+          message: fill(COPY.admin.data.clearDialog.message, { total: total }),
+          confirmText: COPY.admin.data.clearDialog.confirm,
+          cancelText: COPY.admin.data.clearDialog.cancel,
+          danger: true
+        });
+        if (!accepted) return;
+
+        let cleared = false;
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+          cleared = true;
+        } catch (err) {
+          cleared = false;
+        }
+        if (!cleared) {
+          showToast(COPY.admin.data.clearFail);
+          return;
+        }
+
+        state.records = [];
+        state.existingRecord = null;
+        state.currentRecord = null;
+        state.replaceApproved = false;
+        renderAdmin({ focus: true });
+        showToast(COPY.admin.data.clearOk);
+      }
+
+      async function handleCopyId() {
+        const record = state.currentRecord || state.existingRecord;
+        if (!record) return;
+        const copied = await copyText(record.id);
+        showToast(copied ? COPY.toast.copyIdOk : COPY.toast.copyIdFail);
+      }
+
+      async function handleCopyCheckin() {
+        const url = safeUrl(CONFIG.checkinUrl);
+        if (!url) return;
+        const copied = await copyText(url);
+        showToast(copied ? COPY.toast.copyCheckinOk : COPY.toast.copyCheckinFail);
+      }
+
+      function handleCheckinMissing() {
+        const hint = document.getElementById("checkin-fallback");
+        if (hint) hint.hidden = false;
+        showToast(COPY.toast.checkinMissing);
+      }
+
+      function handleViewExisting() {
+        const records = readRecords();
+        state.records = records;
+        const record = getLatestRecord(records);
+        if (!record) {
+          state.existingRecord = null;
+          updateBannerSlot();
+          showToast(COPY.toast.noRecord);
+          return;
+        }
+        state.existingRecord = record;
+        state.replaceApproved = false;
+        renderSuccess(record, { focus: true });
+      }
+
+      async function handleReregister() {
+        if (!state.existingRecord) return;
+        const accepted = await askConfirm({
+          title: COPY.signup.reregisterDialog.title,
+          message: fill(COPY.signup.reregisterDialog.message, { id: state.existingRecord.id }),
+          confirmText: COPY.signup.reregisterDialog.confirm,
+          cancelText: COPY.signup.reregisterDialog.cancel
+        });
+        if (!accepted) return;
+
+        state.replaceApproved = true;
+        updateBannerSlot();
+
+        const section = document.getElementById("signup-form-section");
+        if (section && typeof section.scrollIntoView === "function") {
+          section.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+        }
+        const nameInput = document.getElementById("name");
+        if (nameInput) {
+          try {
+            nameInput.focus({ preventScroll: true });
+          } catch (err) {
+            nameInput.focus();
+          }
+        }
+      }
+
+      function handleCancelReregister() {
+        state.replaceApproved = false;
+        updateBannerSlot();
+        const button = app.querySelector('[data-action="reregister"]');
+        if (button) {
+          try {
+            button.focus({ preventScroll: true });
+          } catch (err) {
+            button.focus();
+          }
+        }
+      }
+
+      function handleBackToSignup() {
+        const records = readRecords();
+        state.records = records;
+        state.existingRecord = getLatestRecord(records);
+        state.replaceApproved = false;
+        renderSignup({ focus: true });
+      }
+
+      app.addEventListener("click", function (event) {
+        const trigger = event.target.closest ? event.target.closest("[data-action]") : null;
+        if (!trigger || !app.contains(trigger)) return;
+        const action = trigger.getAttribute("data-action");
+
+        if (action === "view-existing") {
+          handleViewExisting();
+        } else if (action === "reregister") {
+          handleReregister();
+        } else if (action === "cancel-reregister") {
+          handleCancelReregister();
+        } else if (action === "back-to-signup") {
+          handleBackToSignup();
+        } else if (action === "copy-id") {
+          handleCopyId();
+        } else if (action === "copy-checkin") {
+          handleCopyCheckin();
+        } else if (action === "checkin-missing") {
+          handleCheckinMissing();
+        } else if (action === "export-csv") {
+          handleExportCsv();
+        } else if (action === "clear-data") {
+          handleClearData();
+        }
+      });
+
+      window.addEventListener("storage", function (event) {
+        if (event.key !== STORAGE_KEY) return;
+        const records = readRecords();
+        state.records = records;
+        if (state.view === "admin") {
+          renderAdmin({ focus: false });
+        } else if (state.view === "signup" && !state.replaceApproved) {
+          state.existingRecord = getLatestRecord(records);
+          updateBannerSlot();
+        }
+      });
+
+      /* ============================================================
+       * 11. 启动
+       * ============================================================ */
+      function boot() {
+        const parsed = readUrlParams();
+        state.params = parsed.params;
+        state.batch = parsed.params.batch || CONFIG.batch;
+
+        const records = readRecords();
+        state.records = records;
+        state.existingRecord = getLatestRecord(records);
+
+        if (parsed.query.get("admin") === "1") {
+          const key = parsed.query.get("key") || "";
+          const authorized = Boolean(CONFIG.adminKey) && key === String(CONFIG.adminKey);
+          state.adminAuthorized = authorized;
+          if (authorized) {
+            renderAdmin({ focus: false });
+          } else {
+            renderDenied();
+          }
+          return;
+        }
+
+        renderSignup({ focus: false });
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
