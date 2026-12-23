@@ -1,63 +1,61 @@
-# 今天，能不能站起来
+# 四周健康打卡 · 游戏与报名
 
-久坐办公族健康习惯小游戏 · 单文件 H5 · 移动端优先 · 零外部依赖
+《今天，能不能站起来》健康习惯小游戏 + 四周健康打卡报名页。两个页面都是单文件 H5，零外部依赖，已部署到 GitHub Pages。
 
-## 运行
+## 在线地址
 
-直接用浏览器打开 `index.html` 即可，无需安装、构建或联网。页面最大宽度 480px，在手机 375px 宽度下布局正常。完整体验“结局页 → 报名页”时，需要保留同级的 `signup/index.html`（或把 `CONFIG.registrationUrl` 改成你的报名页地址）。
+- 游戏入口（二维码指向这里）：<https://jun3-b1n.github.io/stand-up-health-game/game.html>
+- 报名页：<https://jun3-b1n.github.io/stand-up-health-game/register.html>
+- 仓库：<https://github.com/JUN3-B1N/stand-up-health-game>
 
-## 修改报名链接
+扫码后进入游戏，完成 5 个场景到达结局页，点击 **报名4周打卡**，会自动带着 `source=game`、`ending`、`score`、`social`、`batch`、`from=game_ending` 跳转到报名页。
 
-打开 `index.html`，在 `<script>` 顶部的 `CONFIG` 中修改：
+<img src="qr/stand-up-game-qr-card.png" width="300" alt="扫码开始游戏：四周健康打卡">
 
-```js
-const CONFIG = {
-  // 本工程实际报名页为 signup/index.html；若报名页改名为 register.html，请同步改这里。
-  registrationUrl: "signup/index.html",
-  batch: "2026Q1",
-  gameTitle: "今天，能不能站起来",
-  shareTextPrefix: "我在《今天，能不能站起来》里的结局是："
-};
+## 文件说明
+
+| 文件 | 用途 |
+| --- | --- |
+| `game.html` | 游戏页。`CONFIG.registrationUrl` 为 `register.html`，结局页报名按钮据此拼接参数并跳转 |
+| `register.html` | 四周健康打卡报名页，接收并展示来源参数 |
+| `index.html` | 站点根路径入口，自动跳转到 `game.html`，方便直接访问 <https://jun3-b1n.github.io/stand-up-health-game/> |
+| `qr/stand-up-game-qr-card.png` | 带标题和说明的二维码卡片（适合插入 PPT） |
+| `qr/stand-up-game-qr.png` | 纯二维码 PNG（白底，适合自行排版） |
+| `qr/stand-up-game-qr.svg` | 纯二维码 SVG（矢量，缩放不糊） |
+| `.nojekyll` | 关闭 GitHub Pages 的 Jekyll 处理 |
+
+## 二维码
+
+二维码内容为：
+
+```text
+https://jun3-b1n.github.io/stand-up-health-game/game.html
 ```
 
-- 只有到达结局页并点击“报名4周打卡”才会跳转，游戏过程中不会自动跳转。
-- 跳转前会记录 `register_click` 埋点，并带上当前 `ending`、`score`、`social`。
-- 跳转地址为：`registrationUrl?source=game&ending=<结局id>&score=<总分>&social=<社交标签次数>&batch=<batch>&from=game_ending`。默认不传 `team`；如果后续在游戏中收集班组并写入 `state.team`，会自动附加 `team` 参数。
-- `registrationUrl` 留空时不跳转，结局页会提示“报名入口暂未开放，请联系活动组织者。”；URL 无效、协议不支持或跳转抛出异常时会提示“跳转失败，请手动扫码或联系组织者”。
-- `shareTextPrefix` 是原有分享文本的前缀，继续保留以保持分享结果不变。
-- 如果部署时游戏页与报名页位于同一目录，且报名页文件名为 `register.html`，只需把 `registrationUrl` 改为 `"register.html"`。
+只要仓库名、GitHub 用户名和 `game.html` 文件名不变，后续修改游戏内容不需要重做二维码。如果把仓库改名，或把 `game.html` 改名，需要同步生成新二维码。
 
-## 查看匿名埋点数据
+## 更新 GitHub 上的内容
 
-数据只保存在当前浏览器的 `localStorage` 中，不会上传，也不包含姓名、工号、手机号等个人信息。
+GitHub Pages 当前配置：`main` 分支 / 根目录（/）。仓库已公开。
 
-- `health_game_records`：每完成一局追加一条匿名记录，字段为  
-  `{ timestamp, score, socialCount, choices: [{ sceneId, optionId, tag, score }], endingId }`
-- `health_game_events`：事件埋点数组，包含 `game_start`、`scene_view`、`option_select`、`ending_view`、`replay`、`register_click`、`share_click` 等事件；其中 `register_click` 的 payload 为 `{ ending, score, social }`。
-- 每次 `track()` 调用也会在浏览器控制台输出 `[health-game] 事件名 payload`。
+**方法一：在网页上改文字**
 
-在浏览器开发者工具 Console 中查看：
+1. 打开仓库并进入要修改的文件（如 `game.html` 或 `register.html`）。
+2. 点击右上角铅笔图标编辑。
+3. 点击 **Commit changes...** 提交。
+4. 等待约 1–2 分钟，刷新在线页面即可看到变化。
 
-```js
-JSON.parse(localStorage.getItem("health_game_records"))
-JSON.parse(localStorage.getItem("health_game_events"))
-```
+**方法二：上传本地文件覆盖**
 
-清空本机测试数据：
+1. 打开仓库主页，点击 **Add file → Upload files**。
+2. 把桌面文件夹里的 `game.html`、`register.html`（以及需要时的 `index.html`）拖进去。
+3. 确认覆盖同名文件，点击 **Commit changes**。
+4. 等 1–2 分钟后刷新在线页面；手机浏览器可能需要强制刷新或清缓存。
 
-```js
-localStorage.removeItem("health_game_records");
-localStorage.removeItem("health_game_events");
-```
+不需要重新创建仓库，也不要改动 **Settings → Pages** 的来源；除非要重建站点，才在 Settings → Pages 里选择 `Deploy from a branch`、分支 `main`、目录 `/ (root)` 并保存。
 
-## 替换文案数据
+## 报名数据说明
 
-打开 `index.html`，找到脚本顶部的 `const DATA = { ... };`，直接修改其中的字符串即可。剧情、选项、反馈、结局、建议和推荐微行动均由 `DATA` 渲染。
+报名页是纯前端页面：填写的信息只保存在**报名者本人手机/电脑的浏览器 localStorage**（key：`health_checkin_registrations`），不会上传到 GitHub 或服务器。管理端（`register.html?admin=1&key=...`）也只能看到当前这台设备上的报名记录。
 
-替换时请注意：
-
-- `scenes` 当前为 5 个场景、每个 3 个选项，`score` 为 0—2 分，总分最高 10 分；进度条和总分分母会自动按数据计算。
-- `tag: "社交"` 用于统计 `socialCount`，请保留该精确写法。
-- `endings` 的 `id` 需保留 `risk`、`awakening`、`micro`、`team`，评分逻辑按这四个 id 查找结局。
-- 保持 `DATA` 为合法 JavaScript 对象；字符串内如出现双引号，请用 `\"` 转义。
-- 若替换标题且希望分成两行显示，可在标题中使用全角逗号“，”；页面会在该逗号后换行。
+用于现场“扫码体验游戏 + 完成报名流程”没有问题；如果要真正汇总所有人的报名信息，需要另外接入服务端接口或受控表单。页面不收集身份证号、健康诊断、体检结果或病史。
